@@ -9,22 +9,32 @@
 - Service S:
 
 ## Use Cases
-#### 1. Customer: US‑CUST‑001 — Register & manage profile
+
+### 1. Provider - Login and Update Profile
+
+### 2. Provider - Create Service
+
+
+#### 3. Customer: US‑CUST‑001 — Login and Update Profile 
 1. Customer C1 logs in for the first time and creates a profile.
 2. C1 edits their profile to add preferences.
 3. C1 exits.
 
-#### 2. 
+#### 4. Browse a Service - Customer
 1.
 2. 
 
-#### 6. Provider: 
+### 5. Book a service - Customer (The one created by the provider during the presentation)
+
+#### 6. Provider - Manage the Booked service ()
 1.
 2.
 
-#### 7. Provider: 
+#### 7. Customer - Write a review (Have an old completed service in the database) 
 1.
 2.
+
+#### 8. Respond to review - Provider 
 
 ## CROSS-CUTTING TEST SCENARIOS (Non-Functional Requirements)
 
