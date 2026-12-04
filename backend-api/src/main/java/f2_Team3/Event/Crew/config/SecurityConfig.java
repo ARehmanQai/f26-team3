@@ -28,7 +28,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http,  AuthenticationProvider authenticationProvider) throws Exception {
 
         http
             .authorizeHttpRequests(auth -> auth
@@ -47,7 +47,7 @@ public class SecurityConfig {
                 .anyRequest().permitAll()
             )
 
-             .authenticationProvider(authenticationProvider(userDetailsService, passwordEncoder))
+             .authenticationProvider(authenticationProvider)
 
 
             .formLogin(form -> form

@@ -60,7 +60,21 @@
                 Sign in to your account to manage your events
             </p>
 
-            <form>
+            <form action="/login" method="POST">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+
+                <#if RequestParameters.error??>
+
+                <div class="alert alert-danger">  
+                    Invalid email or password. Please try again.
+                </div>
+                </#if>
+
+                <#if RequestParameters.logout??>
+                <div class="alert alert-success">
+                    You have successfully logged out.
+                </div>
+                </#if>
 
                 <div class="mb-3">
 
@@ -68,7 +82,7 @@
                         Email Address
                     </label>
 
-                    <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+                    <input type="email" class="form-control" id="email" name="username" placeholder="you@example.com" required>
 
                 </div>
 
@@ -78,15 +92,15 @@
                         Password
                     </label>
 
-                    <input type="password" class="form-control" id="password" required>
+                    <input type="password" class="form-control" name="password" id="password" required>
                 </div>
 
 
-                <a href="customer/dashboard.html" class="btn login-button w-100">
+                <button type="submit" class="btn login-button w-100">
 
                     Sign In as Customer
 
-                </a>
+                </button>
 
                 <p class="text-center mt-4">
 

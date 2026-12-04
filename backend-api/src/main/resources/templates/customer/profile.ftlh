@@ -65,6 +65,8 @@
     <div class="container mt-4">
 <form class="profile-container" method="post" action="/customer/profile">
 
+    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+
     <div class="mb-3">
         <label for="fullName" class="form-label">Change Your Full Name</label>
         <input
