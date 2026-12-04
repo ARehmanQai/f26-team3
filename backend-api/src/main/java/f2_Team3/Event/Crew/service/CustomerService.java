@@ -89,4 +89,19 @@ public void deleteCustomer(Long id) {
     CustomerRepository.delete(customer);
 }
 
+public CustomerDTO getCustomerByEmail(String email) {
+    Customer customer = CustomerRepository.findByEmail(email)
+        .orElseThrow(() -> new NotFoundException("404 Not Found"));
+
+    CustomerDTO response = new CustomerDTO(
+        customer.getName(),
+        customer.getEmail(),
+        customer.getPhoneNumber()
+    );
+
+    response.setId(customer.getId());
+
+    return response;
+}
+
 }

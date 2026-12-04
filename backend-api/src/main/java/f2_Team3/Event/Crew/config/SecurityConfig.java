@@ -28,10 +28,11 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) throws Exception {
 
         http
             .authorizeHttpRequests(auth -> auth
+
 
                 .requestMatchers("/", "/login", "/register").permitAll()
                 .requestMatchers("/customer/services/**").permitAll()
@@ -45,12 +46,19 @@ public class SecurityConfig {
 
                 .anyRequest().permitAll()
             )
+
+             .authenticationProvider(authenticationProvider(userDetailsService, passwordEncoder))
+
+
             .formLogin(form -> form
+                .loginPage("/login")
+                .defaultSuccessUrl("/customer/dashboard", true)
                 .permitAll()
             )
             .logout(logout -> logout
                 .permitAll()
             );
+
 
         return http.build();
     }

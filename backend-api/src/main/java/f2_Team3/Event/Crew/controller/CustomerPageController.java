@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import f2_Team3.Event.Crew.service.CustomerService;
 import f2_Team3.Event.Crew.dto.CustomerDTO;
+import org.springframework.security.core.Authentication;
 
 @Controller
 public class CustomerPageController {
@@ -28,12 +29,17 @@ public class CustomerPageController {
         return "customer/profile";
     }
 
-    @GetMapping("/customer/dashboard/{id}")
-    public String showDashboard(@PathVariable Long id, Model model) {
-        CustomerDTO customer = customerService.getCustomerById(id);
-        model.addAttribute("customer", customer);
-        return "customer/dashboard";
-    }
+    @GetMapping("/customer/dashboard")
+    public String showDashboard(Authentication authentication, Model model) {
+
+        CustomerDTO customer = customerService.getCustomerByEmail(
+        authentication.getName()
+    );
+
+    model.addAttribute("customer", customer);
+
+    return "customer/dashboard";
+}
 
     @PostMapping("/customer/profile/{id}")
     public String updateProfile(
