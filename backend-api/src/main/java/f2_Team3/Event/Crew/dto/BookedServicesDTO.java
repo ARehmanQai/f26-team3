@@ -27,6 +27,14 @@ public class BookedServicesDTO {
     @NotNull
     private Long timeSlotId;
 
+    @NotNull
+    @Future
+    private LocalDateTime startTime;
+
+    @NotNull
+    @Future
+    private LocalDateTime endTime;
+
     public BookedServicesDTO() {
     }
     public BookedServicesDTO(Long customerId, Long eventServiceId, String status, String notes, String location) {
