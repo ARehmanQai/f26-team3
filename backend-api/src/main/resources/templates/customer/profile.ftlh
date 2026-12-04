@@ -63,7 +63,7 @@
     </div>
     </#if>
     <div class="container mt-4">
-<form class="profile-container" method="post" action="/customer/profile/${customer.id}">
+<form class="profile-container" method="post" action="/customer/profile">
 
     <div class="mb-3">
         <label for="fullName" class="form-label">Change Your Full Name</label>

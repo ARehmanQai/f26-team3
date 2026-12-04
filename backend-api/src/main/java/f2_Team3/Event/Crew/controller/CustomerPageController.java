@@ -22,12 +22,15 @@ public class CustomerPageController {
         this.eventServiceService = eventServiceService;
     }
 
-    @GetMapping("/customer/profile/{id}")
-    public String showProfile(@PathVariable Long id, Model model) {
-        CustomerDTO customer = customerService.getCustomerById(id);
-        model.addAttribute("customer", customer);
-        return "customer/profile";
-    }
+    @GetMapping("/customer/profile")
+    public String showProfile(Authentication authentication, Model model) {
+
+        CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
+
+    model.addAttribute("customer", customer);
+
+    return "customer/profile";
+}
 
     @GetMapping("/customer/dashboard")
     public String showDashboard(Authentication authentication, Model model) {
@@ -41,16 +44,18 @@ public class CustomerPageController {
     return "customer/dashboard";
 }
 
-    @PostMapping("/customer/profile/{id}")
+    @PostMapping("/customer/profile")
     public String updateProfile(
-        @PathVariable Long id,
+        Authentication authentication,
         @RequestParam String name,
         @RequestParam String email,
         @RequestParam String phoneNumber,
         @RequestParam(required = false) String password,
         RedirectAttributes redirectAttributes) {
 
-    CustomerDTO customer = customerService.getCustomerById(id);
+    CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
+
+    Long id = customer.getId();
 
     customer.setName(name);
     customer.setEmail(email);
@@ -62,10 +67,9 @@ public class CustomerPageController {
 
     customerService.updateCustomer(id, customer);
 
-    redirectAttributes.addFlashAttribute("successMessage",
-            "Your profile has been updated successfully.");
+    redirectAttributes.addFlashAttribute("successMessage", "Your profile has been updated successfully.");
 
-    return "redirect:/customer/profile/" + id;
+    return "redirect:/customer/profile";
 }
 
     @GetMapping("/customer/services/{id}")
