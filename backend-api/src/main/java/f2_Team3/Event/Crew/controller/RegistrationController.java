@@ -79,4 +79,9 @@ public class RegistrationController {
         return "redirect:/customer/dashboard";
     }
 
+    @GetMapping("/")
+    public String showHomePage() {
+        return "home";
+    }
+
 }
