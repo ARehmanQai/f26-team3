@@ -33,6 +33,13 @@
 
     </div> 
 </div> 
+
+<div class="mt-4">
+    <h3>Select an Appointment</h3>
+    <p>Choose an available date and time for your service.</p>
+
+</div>
+
 <a href="/customer/services" class="btn event-button"> Browse Services </a> 
 </div>
 </main>

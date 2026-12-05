@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import f2_Team3.Event.Crew.service.CustomerService;
 import f2_Team3.Event.Crew.dto.CustomerDTO;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -21,6 +20,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.core.Authentication;
+import f2_Team3.Event.Crew.service.TimeSlotService;
+import f2_Team3.Event.Crew.dto.EventServiceDTO;
 
 
 @Controller
@@ -29,12 +30,14 @@ public class CustomerPageController {
     private final CustomerService customerService;
     private final UserDetailsService userDetailsService;
     private final SecurityContextRepository securityContextRepository;
+    private final TimeSlotService timeSlotService;
 
-    public CustomerPageController(CustomerService customerService,  EventServiceService eventServiceService, UserDetailsService userDetailsService, SecurityContextRepository securityContextRepository) {
+    public CustomerPageController(CustomerService customerService,  EventServiceService eventServiceService, UserDetailsService userDetailsService, SecurityContextRepository securityContextRepository, TimeSlotService timeSlotService) {
         this.customerService = customerService;
         this.eventServiceService = eventServiceService;
         this.userDetailsService = userDetailsService;
         this.securityContextRepository = securityContextRepository;
+        this.timeSlotService = timeSlotService;
     }
 
     @GetMapping("/customer/profile")
@@ -129,9 +132,12 @@ public class CustomerPageController {
             Model model) {
 
     CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
+    EventServiceDTO service = eventServiceService.getServiceById(id);
 
     model.addAttribute("customer", customer);
     model.addAttribute("service", eventServiceService.getServiceById(id));
+    model.addAttribute("timeSlots",
+    timeSlotService.getTimeSlotsByProviderId(service.getProviderId()));
 
     return "customer/book-service";
 }
