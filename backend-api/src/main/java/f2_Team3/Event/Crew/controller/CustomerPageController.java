@@ -11,15 +11,28 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import f2_Team3.Event.Crew.service.CustomerService;
 import f2_Team3.Event.Crew.dto.CustomerDTO;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.web.context.SecurityContextRepository;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
 
 @Controller
 public class CustomerPageController {
     private final EventServiceService eventServiceService;
     private final CustomerService customerService;
+    private final UserDetailsService userDetailsService;
+    private final SecurityContextRepository securityContextRepository;
 
-    public CustomerPageController(CustomerService customerService,  EventServiceService eventServiceService) {
+    public CustomerPageController(CustomerService customerService,  EventServiceService eventServiceService, UserDetailsService userDetailsService, SecurityContextRepository securityContextRepository) {
         this.customerService = customerService;
         this.eventServiceService = eventServiceService;
+        this.userDetailsService = userDetailsService;
+        this.securityContextRepository = securityContextRepository;
     }
 
     @GetMapping("/customer/profile")
@@ -51,6 +64,8 @@ public class CustomerPageController {
         @RequestParam String email,
         @RequestParam String phoneNumber,
         @RequestParam(required = false) String password,
+        HttpServletRequest request,
+        HttpServletResponse response,
         RedirectAttributes redirectAttributes) {
 
     CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
@@ -66,6 +81,21 @@ public class CustomerPageController {
     }
 
     customerService.updateCustomer(id, customer);
+
+    UserDetails updatedUser = userDetailsService.loadUserByUsername(email);
+
+    Authentication newAuthentication = new UsernamePasswordAuthenticationToken(
+                updatedUser,
+                null,
+                updatedUser.getAuthorities()
+        );
+
+    SecurityContext context = SecurityContextHolder.createEmptyContext();
+    context.setAuthentication(newAuthentication);
+
+    SecurityContextHolder.setContext(context);
+
+    securityContextRepository.saveContext(context, request, response);
 
     redirectAttributes.addFlashAttribute("successMessage", "Your profile has been updated successfully.");
 
