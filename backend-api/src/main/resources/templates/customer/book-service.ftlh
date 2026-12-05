@@ -50,10 +50,10 @@
                            value="${slot.id}"
                            required>
 
-                    ${slot.startTime?string("MMM d, yyyy 'at' h:mm a")}
-                    -
-                    ${slot.endTime?string("h:mm a")}
-                </label>
+                    <strong>${slot.date}</strong>
+                        <br>
+                        ${slot.startTime} - ${slot.endTime}
+                    </label>
             </#list>
         </div>
     <#else>

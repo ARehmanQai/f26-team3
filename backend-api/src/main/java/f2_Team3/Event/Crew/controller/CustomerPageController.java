@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import f2_Team3.Event.Crew.service.CustomerService;
 import f2_Team3.Event.Crew.dto.CustomerDTO;
+
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -20,10 +21,14 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.core.Authentication;
+
 import f2_Team3.Event.Crew.service.TimeSlotService;
 import f2_Team3.Event.Crew.dto.EventServiceDTO;
 import f2_Team3.Event.Crew.service.BookedServicesService;
 import f2_Team3.Event.Crew.dto.BookedServicesDTO;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Map;
 
 @Controller
 public class CustomerPageController {
@@ -119,10 +124,11 @@ public class CustomerPageController {
     @GetMapping("/customer/services")
         public String showServices(Authentication authentication, Model model) {
 
-        CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
+        if (authentication != null && authentication.isAuthenticated()) {
+            CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
+            model.addAttribute("customer", customer);
+        }
 
-
-        model.addAttribute("customer", customer);
         model.addAttribute("services", eventServiceService.getAllServices("AVAILABLE"));
 
         return "customer/services";
@@ -139,10 +145,29 @@ public class CustomerPageController {
     CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
     EventServiceDTO service = eventServiceService.getServiceById(id);
 
+
+    DateTimeFormatter dateFormatter =
+            DateTimeFormatter.ofPattern("MMMM d, yyyy");
+
+    DateTimeFormatter timeFormatter =
+            DateTimeFormatter.ofPattern("h:mm a");
+
+    List<Map<String, Object>> formattedTimeSlots =
+            timeSlotService.getTimeSlotsByProviderId(service.getProviderId())
+                    .stream()
+                    .map(slot -> Map.<String, Object>of(
+                            "id", slot.getId(),
+                            "date", slot.getStartTime().format(dateFormatter),
+                            "startTime", slot.getStartTime().format(timeFormatter),
+                            "endTime", slot.getEndTime().format(timeFormatter)
+                    ))
+                    .toList();
+
+
+
     model.addAttribute("customer", customer);
     model.addAttribute("service", eventServiceService.getServiceById(id));
-    model.addAttribute("timeSlots",
-    timeSlotService.getTimeSlotsByProviderId(service.getProviderId()));
+    model.addAttribute("timeSlots", formattedTimeSlots);
 
     return "customer/book-service";
 }

@@ -39,7 +39,8 @@ public class SecurityConfig {
 
 
                 .requestMatchers("/", "/login", "/register").permitAll()
-                .requestMatchers("/customer/services/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/customer/services").permitAll()
+                .requestMatchers("/customer/services/*/book").authenticated()
 
                 .requestMatchers(HttpMethod.POST, "/api/customers").permitAll()
 
