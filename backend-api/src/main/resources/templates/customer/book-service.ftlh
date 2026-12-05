@@ -14,11 +14,10 @@
 
 
 <div class="container mt-4"> 
-    <h1>View Your Booked Services</h1> 
-    <p>Welcome, ${customer.name}! Explore the services you have booked.</p>
+    <h1>Book A Service</h1> 
+    <p>Welcome, ${customer.name}! Review the service details and choose an appointment.</p>
 
-    <div class="row mt-4"> 
-        <#if services?has_content> <#list services as service> 
+    <div class="row mt-4">  
         <div class="col-md-6 col-lg-4 mb-4"> <div class="card h-100"> 
             <div class="card-body"> 
                 <h5 class="card-title">${service.name}</h5> 
@@ -27,23 +26,14 @@
                 <p><strong>Price:</strong> $${service.price}</p> 
                 <p><strong>Duration:</strong> ${service.duration} minutes</p> 
 
-                 <a href="/customer/services/${service.id}/book" class="btn event-button">
-                Book Service
-            </a>
+    
             
             </div> 
         </div> 
 
     </div> 
-    </#list>
-
-    <#else> 
-    <div class="col-12"> 
-        <p>No available services were found.</p> 
-    </div> 
-    </#if> 
 </div> 
-<a href="/customer/dashboard" class="btn event-button"> Back to Dashboard </a> 
+<a href="/customer/services" class="btn event-button"> Browse Services </a> 
 </div>
 </main>
 
