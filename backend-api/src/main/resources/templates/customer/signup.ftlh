@@ -57,7 +57,7 @@
         <h1 class="signup-title">Event Crew</h1>
         <h2>Create Your Customer Account.</h2>
 
-        <form  id="signupForm" action="/api/customers" method="POST">
+        <form action="/register" method="POST">
 
             <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
 
