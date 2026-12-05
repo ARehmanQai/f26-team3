@@ -17,6 +17,12 @@
         <p class = "lead"> What would you like to do? </p>
     </div>
 
+    <#if successMessage??>
+        <div class="alert alert-success" role="alert">
+            ${successMessage}
+        </div>
+    </#if>
+
     <div class="container mt-5 pt-4">
     <div class="row g-4">
 
