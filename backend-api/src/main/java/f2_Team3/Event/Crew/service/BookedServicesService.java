@@ -28,12 +28,14 @@ public class BookedServicesService {
     private final CustomerRepository customerRepository;
     private final EventServiceRepository eventServiceRepository;
     private final TimeSlotRepository timeSlotRepository;
+    private final TimeSlotService timeSlotService;
 
-    public BookedServicesService(BookedServicesRepository bookedServicesRepository, CustomerRepository customerRepository, EventServiceRepository eventServiceRepository, TimeSlotRepository timeSlotRepository) {
+    public BookedServicesService(BookedServicesRepository bookedServicesRepository, CustomerRepository customerRepository, EventServiceRepository eventServiceRepository, TimeSlotRepository timeSlotRepository, TimeSlotService timeSlotService) {
         this.bookedServicesRepository = bookedServicesRepository;
         this.customerRepository = customerRepository;
         this.eventServiceRepository = eventServiceRepository;
         this.timeSlotRepository = timeSlotRepository;
+        this.timeSlotService = timeSlotService;
     }
 
 public BookedServicesDTO bookService(BookedServicesDTO bookedServicesDTO) {

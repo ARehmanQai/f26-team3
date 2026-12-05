@@ -1,3 +1,5 @@
+<#include "/shared/nav.ftlh">
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,44 +12,9 @@
 </head>
 
 
-<body>
+<body class="d-flex flex-column min-vh-100">
+    <main class="flex-grow-1">
 
-    <nav class="navbar navbar-expand-lg bg-ec-light-blue">
-        <div class="container-fluid d-flex">
-            <a class="navbar-brand link-light fw-bold" href="../home.html">
-                <img src="/logo.png" alt="Event Crew Logo" width="75" height="34">
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto ">
-
-
-
-                    <li class="nav-item">
-                        <a class="nav-link nav-button" aria-current="page" href="#"> Browse Provider</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav-button" href="../provider/signup.html">Become a provider</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav-button" href="#">Services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link signup-button" href="signup.html">Sign Up</a>
-                    </li>
-
-    
-                    </form>
-                    </li>
-
-
-                </ul>
-            </div>
-        </div>
-    </nav>
 
 
     <div class="container mt-5 profile-header">
@@ -63,7 +30,9 @@
     </div>
     </#if>
     <div class="container mt-4">
-<form class="profile-container" method="post" action="/customer/profile/${customer.id}">
+<form class="profile-container" method="post" action="/customer/profile">
+
+    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
 
     <div class="mb-3">
         <label for="fullName" class="form-label">Change Your Full Name</label>
@@ -113,12 +82,15 @@
 </form>
 
 <div style="text-align: center;">
-<a href="/customer/dashboard/${customer.id}" class="btn event-button">
+<a href="/customer/dashboard" class="btn event-button">
     Back to Dashboard
 </a>
 </div>
+</div>
+</main>
 
     
+<#include "/shared/footer.ftlh">
 </body>
 
 
