@@ -80,7 +80,7 @@
                     <p class="card-text">
                         View and manage the services you have booked.
                     </p>
-                    <a href= "/customer/bookings/${customer.id}" class="btn event-button">
+                    <a href= "/customer/bookings" class="btn event-button">
                         View Bookings
                     </a>
                 </div>
@@ -96,7 +96,7 @@
                     <p class="card-text">
                         Update your account information.
                     </p>
-                    <a href="/customer/profile/${customer.id}" class="btn event-button">
+                    <a href="/customer/profile" class="btn event-button"">
                         Manage Profile
                     </a>
                 </div>

@@ -115,7 +115,7 @@
 </form>
 
 <div style="text-align: center;">
-<a href="/customer/dashboard/${customer.id}" class="btn event-button">
+<a href="/customer/dashboard" class="btn event-button">
     Back to Dashboard
 </a>
 </div>

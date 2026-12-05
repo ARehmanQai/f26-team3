@@ -71,7 +71,7 @@
     </div> 
     </#if> 
 </div> 
-<a href="/customer/dashboard/${customer.id}" class="btn event-button"> Back to Dashboard </a> 
+<a href="/customer/dashboard" class="btn event-button"> Back to Dashboard </a> 
 </div>
 
 
