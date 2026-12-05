@@ -64,7 +64,13 @@ public class RegistrationController {
         CustomerDTO customerDTO = new CustomerDTO(
                 name, email, password, phoneNumber);
 
-        customerService.createCustomer(customerDTO);
+        try {
+                customerService.createCustomer(customerDTO);
+        } 
+        catch (IllegalArgumentException exception) {
+                redirectAttributes.addFlashAttribute("errorMessage", exception.getMessage());
+        return "redirect:/register";
+}
 
         Authentication authentication = authenticationManager.authenticate(
                 UsernamePasswordAuthenticationToken.unauthenticated(
@@ -79,9 +85,5 @@ public class RegistrationController {
         return "redirect:/customer/dashboard";
     }
 
-    @GetMapping("/")
-    public String showHomePage() {
-        return "home";
-    }
 
 }

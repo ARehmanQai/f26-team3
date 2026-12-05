@@ -20,6 +20,11 @@ public class CustomerService {
     }
 
     public CustomerDTO createCustomer(CustomerDTO customerDTO) {
+
+        if (CustomerRepository.existsByEmailIgnoreCase(customerDTO.getEmail())) {
+    throw new IllegalArgumentException("An account with this email already exists.");
+}
+
     Customer customer = new Customer();
 
     customer.setName(customerDTO.getName());

@@ -25,6 +25,12 @@
 
         <form action="/register" method="POST">
 
+        <#if errorMessage??>
+            <div class="alert alert-danger" role="alert">
+                ${errorMessage}
+            </div>
+        </#if>
+
             <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
 
             <div class="mb-3">
