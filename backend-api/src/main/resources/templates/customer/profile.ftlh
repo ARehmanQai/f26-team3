@@ -1,4 +1,5 @@
 <#include "/shared/nav.ftlh">
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +12,8 @@
 </head>
 
 
-<body>
+<body class="d-flex flex-column min-vh-100">
+    <main class="flex-grow-1">
 
 
 
@@ -84,8 +86,11 @@
     Back to Dashboard
 </a>
 </div>
+</div>
+</main>
 
     
+<#include "/shared/footer.ftlh">
 </body>
 
 

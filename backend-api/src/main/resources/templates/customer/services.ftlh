@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
+    <main class="flex-grow-1">
 
 
 <div class="container mt-4"> 
@@ -38,12 +39,10 @@
 </div> 
 <a href="/customer/dashboard" class="btn event-button"> Back to Dashboard </a> 
 </div>
+</main>
 
 
-
-
-
-
+<#include "/shared/footer.ftlh">
 
 </body>
 </html>
