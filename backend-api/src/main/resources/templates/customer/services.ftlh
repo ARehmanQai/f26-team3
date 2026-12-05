@@ -26,12 +26,14 @@
                 <p><strong>Category:</strong> ${service.category}</p> 
                 <p><strong>Price:</strong> $${service.price}</p> 
                 <p><strong>Duration:</strong> ${service.duration} minutes</p> 
+
+                 <a href="/customer/services/${service.id}/book" class="btn event-button">
+                Book Service
+            </a>
+            
             </div> 
         </div> 
 
-           <a href="/customer/services/${service.id}/book" class="btn event-button">
-                Book Service
-            </a>
     </div> 
     </#list>
 
