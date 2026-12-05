@@ -1,6 +1,6 @@
   <nav class="navbar navbar-expand-lg bg-ec-light-blue">
         <div class="container-fluid d-flex">
-            <a class="navbar-brand link-light fw-bold" href="../home.html">
+            <a class="navbar-brand link-light fw-bold" href="/">
                 <img src="/logo.png" alt="Event Crew Logo" width="75" height="34">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
