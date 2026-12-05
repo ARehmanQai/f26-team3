@@ -1,4 +1,8 @@
-<#include "/shared/nav.ftlh">
+<#if isAuthenticated>
+    <#include "/shared/customer-nav.ftlh">
+<#else>
+    <#include "/shared/nav.ftlh">
+</#if>
 <!DOCTYPE html>
 <html lang="en">
 
