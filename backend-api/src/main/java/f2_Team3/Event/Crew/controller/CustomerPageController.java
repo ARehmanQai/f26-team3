@@ -22,7 +22,8 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.core.Authentication;
 import f2_Team3.Event.Crew.service.TimeSlotService;
 import f2_Team3.Event.Crew.dto.EventServiceDTO;
-
+import f2_Team3.Event.Crew.service.BookedServicesService;
+import f2_Team3.Event.Crew.dto.BookedServicesDTO;
 
 @Controller
 public class CustomerPageController {
@@ -31,13 +32,17 @@ public class CustomerPageController {
     private final UserDetailsService userDetailsService;
     private final SecurityContextRepository securityContextRepository;
     private final TimeSlotService timeSlotService;
+    private final BookedServicesService bookedServicesService;
 
-    public CustomerPageController(CustomerService customerService,  EventServiceService eventServiceService, UserDetailsService userDetailsService, SecurityContextRepository securityContextRepository, TimeSlotService timeSlotService) {
+    public CustomerPageController(CustomerService customerService,  EventServiceService eventServiceService, 
+        UserDetailsService userDetailsService, SecurityContextRepository securityContextRepository, 
+        TimeSlotService timeSlotService, BookedServicesService bookedServicesService) {
         this.customerService = customerService;
         this.eventServiceService = eventServiceService;
         this.userDetailsService = userDetailsService;
         this.securityContextRepository = securityContextRepository;
         this.timeSlotService = timeSlotService;
+        this.bookedServicesService = bookedServicesService;
     }
 
     @GetMapping("/customer/profile")
@@ -141,6 +146,35 @@ public class CustomerPageController {
 
     return "customer/book-service";
 }
+
+    @PostMapping("/customer/services/{id}/book")
+        public String submitBooking(
+            @PathVariable Long id,
+            @RequestParam Long timeSlotId,
+            @RequestParam String location,
+            @RequestParam String notes,
+            Authentication authentication,
+            RedirectAttributes redirectAttributes) {
+
+
+                CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
+
+                BookedServicesDTO booking = new BookedServicesDTO(customer.getId(), id, "BOOKED", notes, location);
+
+
+            booking.setTimeSlotId(timeSlotId);
+
+            bookedServicesService.bookService(booking);
+
+            redirectAttributes.addFlashAttribute(
+                "successMessage",
+                "Your service has been successfully booked!");
+
+        return "redirect:/customer/dashboard";
+
+
+    }
+
 
 
 

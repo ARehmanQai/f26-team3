@@ -13,6 +13,9 @@
     <main class="flex-grow-1">
 
 
+<form action="/customer/services/${service.id}/book" method="POST">
+    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+
 <div class="container mt-4"> 
     <h1>Book A Service</h1> 
     <p>Welcome, ${customer.name}! Review the service details and choose an appointment.</p>
@@ -57,6 +60,36 @@
         <p>No appointment times are currently listed for this provider.</p>
     </#if>
 </div>
+
+<div class="mt-4">
+        <h3>Event Details</h3>
+
+        <div class="mb-3">
+            <label for="location" class="form-label">Event Location</label>
+            <input type="text"
+                   class="form-control"
+                   id="location"
+                   name="location"
+                   placeholder="Enter the event address or location"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label for="notes" class="form-label">Additional Notes</label>
+            <textarea class="form-control"
+                      id="notes"
+                      name="notes"
+                      rows="4"
+                      placeholder="Provide any additional details about your event"
+                      required></textarea>
+        </div>
+    </div>
+
+    <button type="submit" class="btn event-button">
+        Confirm Booking
+    </button>
+
+</form>
 
 <a href="/customer/services" class="btn event-button"> Browse Services </a> 
 </div>
