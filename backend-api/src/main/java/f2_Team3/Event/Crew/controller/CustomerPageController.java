@@ -118,8 +118,23 @@ public class CustomerPageController {
         model.addAttribute("services", eventServiceService.getAllServices("AVAILABLE"));
 
         return "customer/services";
-        
+
         }
+
+    @GetMapping("/customer/services/{id}/book")
+        public String showBookingPage(
+
+            @PathVariable Long id,
+            Authentication authentication,
+            Model model) {
+
+    CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
+
+    model.addAttribute("customer", customer);
+    model.addAttribute("service", eventServiceService.getServiceById(id));
+
+    return "customer/book-service";
+}
 
 
 
