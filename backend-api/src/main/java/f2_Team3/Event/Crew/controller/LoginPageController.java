@@ -8,6 +8,6 @@ public class LoginPageController {
 
     @GetMapping("/login")
     public String showLoginPage() {
-        return "login";
+        return "customer/login";
     }
 }

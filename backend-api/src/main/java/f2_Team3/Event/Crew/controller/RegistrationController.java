@@ -17,7 +17,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.ui.Model;
+
 
 @Controller 
 public class RegistrationController {
@@ -36,8 +39,9 @@ public class RegistrationController {
     }
 
     @GetMapping("/register")
-    public String showRegistrationPage() {
-        return "signup";
+    public String showRegistrationPage(Model model) {
+        System.out.println("REGISTER PAGE REQUESTED");
+        return "customer/signup";
     }
 
     @PostMapping("/register")
@@ -74,4 +78,5 @@ public class RegistrationController {
 
         return "redirect:/customer/dashboard";
     }
+
 }
