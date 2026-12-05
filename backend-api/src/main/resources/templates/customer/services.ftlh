@@ -28,6 +28,10 @@
                 <p><strong>Duration:</strong> ${service.duration} minutes</p> 
             </div> 
         </div> 
+
+           <a href="/customer/services/${service.id}/book" class="btn event-button">
+                Book Service
+            </a>
     </div> 
     </#list>
 

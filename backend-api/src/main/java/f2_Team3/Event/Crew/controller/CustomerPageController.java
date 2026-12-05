@@ -20,6 +20,7 @@ import org.springframework.security.web.context.SecurityContextRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.core.Authentication;
 
 
 @Controller
@@ -107,16 +108,19 @@ public class CustomerPageController {
 
     return "redirect:/customer/profile";
 }
+    @GetMapping("/customer/services")
+        public String showServices(Authentication authentication, Model model) {
 
-    @GetMapping("/customer/services/{id}")
-    public String showServices(@PathVariable Long id, Model model) {
-        CustomerDTO customer = customerService.getCustomerById(id);
+        CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
+
 
         model.addAttribute("customer", customer);
         model.addAttribute("services", eventServiceService.getAllServices("AVAILABLE"));
 
         return "customer/services";
-}
+        
+        }
+
 
 
 }

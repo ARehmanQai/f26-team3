@@ -29,7 +29,7 @@
                     <p class="card-text">
                         Find event professionals and services for your event.
                     </p>
-                    <a href="/customer/services/${customer.id}" class="btn event-button">
+                    <a href="/customer/services" class="btn event-button">
                         Browse Services
                     </a>
                 </div>
