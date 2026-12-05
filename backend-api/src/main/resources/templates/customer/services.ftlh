@@ -1,4 +1,4 @@
-<#include "/shared/nav.ftlh">
+<#include "/shared/customer-nav.ftlh">
 <!DOCTYPE html>
 <html lang="en">
 <head>
