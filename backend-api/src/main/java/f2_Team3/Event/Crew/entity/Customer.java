@@ -2,6 +2,7 @@ package f2_Team3.Event.Crew.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.persistence.Column;
 
 
 @Entity 
@@ -16,6 +17,7 @@ public class Customer {
     private String name;
 
     @NotBlank
+    @Column(unique = true)
     private String email;
 
     @NotBlank

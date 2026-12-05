@@ -52,6 +52,11 @@ public CustomerDTO updateCustomer(Long id, CustomerDTO customerDTO) {
     customer.setName(customerDTO.getName());
     customer.setEmail(customerDTO.getEmail());
 
+    if (!customer.getEmail().equalsIgnoreCase(customerDTO.getEmail())
+        && CustomerRepository.existsByEmailIgnoreCase(customerDTO.getEmail())) {
+    throw new IllegalArgumentException("An account with this email already exists.");
+    }
+
     if (customerDTO.getPassWord() != null && !customerDTO.getPassWord().isBlank()) {
 
     customer.setPassWord(passwordEncoder.encode(customerDTO.getPassWord()));

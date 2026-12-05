@@ -19,6 +19,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.context.SecurityContextRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.dao.DataIntegrityViolationException;
 
 
 @Controller
@@ -80,7 +81,12 @@ public class CustomerPageController {
         customer.setPassWord(password);
     }
 
-    customerService.updateCustomer(id, customer);
+    try {
+        customerService.updateCustomer(id, customer);
+}   catch (IllegalArgumentException | DataIntegrityViolationException exception) {
+         redirectAttributes.addFlashAttribute("errorMessage", "An account with this email already exists.");
+    return "redirect:/customer/profile";
+}
 
     UserDetails updatedUser = userDetailsService.loadUserByUsername(email);
 

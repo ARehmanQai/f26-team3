@@ -29,6 +29,18 @@
         ${successMessage}
     </div>
     </#if>
+
+    <#if errorMessage??>
+    <div class="alert alert-danger" role="alert">
+        ${errorMessage}
+    </div>
+</#if>
+
+<#if successMessage??>
+    <div class="alert alert-success" role="alert">
+        ${successMessage}
+    </div>
+</#if>
     <div class="container mt-4">
 <form class="profile-container" method="post" action="/customer/profile">
 
