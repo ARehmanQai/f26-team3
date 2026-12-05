@@ -200,6 +200,19 @@ public class CustomerPageController {
 
     }
 
+    @GetMapping("/customer/bookings")
+        public String showBookings(Authentication authentication, Model model) {
+
+            CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
+
+        model.addAttribute("customer", customer);
+
+        model.addAttribute("bookings",
+            bookedServicesService.getBookingsByCustomerId(customer.getId()));
+
+    return "customer/bookings";
+}
+
 
 
 
