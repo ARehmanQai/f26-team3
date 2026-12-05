@@ -36,8 +36,26 @@
 
 <div class="mt-4">
     <h3>Select an Appointment</h3>
-    <p>Choose an available date and time for your service.</p>
+    <p>Choose an appointment time for your service.</p>
 
+    <#if timeSlots?has_content>
+        <div class="list-group">
+            <#list timeSlots as slot>
+                <label class="list-group-item">
+                    <input type="radio"
+                           name="timeSlotId"
+                           value="${slot.id}"
+                           required>
+
+                    ${slot.startTime?string("MMM d, yyyy 'at' h:mm a")}
+                    -
+                    ${slot.endTime?string("h:mm a")}
+                </label>
+            </#list>
+        </div>
+    <#else>
+        <p>No appointment times are currently listed for this provider.</p>
+    </#if>
 </div>
 
 <a href="/customer/services" class="btn event-button"> Browse Services </a> 
