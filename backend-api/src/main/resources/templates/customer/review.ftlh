@@ -14,6 +14,13 @@
 
 
     <div class = "container mt-5 text-center review-header">
+
+        <#if errorMessage??>
+        <div class="alert alert-danger alert-dismissible fade show text-center" role="alert">
+             ${errorMessage}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    </#if>
         <h1> Leave a Review </h1>
         <p class = "text-center"> Share your experience with this service provider.</p>
     </div>
@@ -38,6 +45,8 @@
                             </div>
 
                     <button type="submit" class="btn signup-button">Submit Review</button>
+
+                    <a href="/customer/bookings" class="btn event-button"> Back to My Bookings</a>
 
                     </form>
                     </div>

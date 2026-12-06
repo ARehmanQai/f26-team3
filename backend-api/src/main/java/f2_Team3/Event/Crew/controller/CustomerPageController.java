@@ -6,6 +6,7 @@ import f2_Team3.Event.Crew.service.ReviewService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -251,6 +252,35 @@ public class CustomerPageController {
     model.addAttribute("review", new ReviewDTO());
 
     return "customer/review";
+}
+
+    @PostMapping("/customer/services/{id}/review")
+        public String submitReview(
+        @PathVariable Long id,
+        @ModelAttribute ReviewDTO reviewDTO,
+        Authentication authentication,
+        RedirectAttributes redirectAttributes) {
+
+            if (authentication == null) {
+        return "redirect:/customer/login";
+}
+
+            CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
+            reviewDTO.setCustomerId(customer.getId());
+            
+            try {
+                reviewService.submitReview(id, reviewDTO);
+
+                redirectAttributes.addFlashAttribute("successMessage", "Your review was submitted successfully!");
+
+        return "redirect:/customer/bookings";
+
+    } catch (IllegalArgumentException e) {
+
+        redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+
+        return "redirect:/customer/services/" + id + "/review";
+    }
 }
 
 }
