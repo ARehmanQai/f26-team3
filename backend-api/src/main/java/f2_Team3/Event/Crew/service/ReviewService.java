@@ -26,12 +26,27 @@ public class ReviewService {
         this.bookedServicesRepository = bookedServicesRepository;
     }
 
+            
+
     public ReviewDTO submitReview(Long serviceId, ReviewDTO reviewDTO) {
         Customer customer = customerRepository.findById(reviewDTO.getCustomerId())
             .orElseThrow(() -> new NotFoundException("Customer not found"));
 
         EventService eventService = eventServiceRepository.findById(serviceId)
             .orElseThrow(() -> new NotFoundException("Event service not found"));
+
+        boolean hasBooked = bookedServicesRepository.existsByCustomer_IdAndEventService_IdAndStatusIgnoreCase(
+                customer.getId(), serviceId, "BOOKED");
+
+            if (!hasBooked) {
+                    throw new IllegalArgumentException("You must book this service before reviewing it.");
+            }
+
+        boolean alreadyReviewed = reviewRepository.existsByCustomer_IdAndEventService_Id(customer.getId(), serviceId);
+
+        if (alreadyReviewed) {
+            throw new IllegalArgumentException("You have already reviewed this service.");
+        }
 
             Review review = new Review(reviewDTO.getRating(), reviewDTO.getComments(), customer, eventService);
 
@@ -49,6 +64,7 @@ public class ReviewService {
 
 
     }
-
     
 }
+
+

@@ -1,6 +1,8 @@
 package f2_Team3.Event.Crew.controller;
 
 import f2_Team3.Event.Crew.service.EventServiceService;
+import f2_Team3.Event.Crew.service.ReviewService;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,11 +26,13 @@ import org.springframework.security.core.Authentication;
 
 import f2_Team3.Event.Crew.service.TimeSlotService;
 import f2_Team3.Event.Crew.dto.EventServiceDTO;
+import f2_Team3.Event.Crew.dto.ReviewDTO;
 import f2_Team3.Event.Crew.service.BookedServicesService;
 import f2_Team3.Event.Crew.dto.BookedServicesDTO;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
+import f2_Team3.Event.Crew.service.ReviewService;
 
 @Controller
 public class CustomerPageController {
@@ -38,16 +42,18 @@ public class CustomerPageController {
     private final SecurityContextRepository securityContextRepository;
     private final TimeSlotService timeSlotService;
     private final BookedServicesService bookedServicesService;
+    private final ReviewService reviewService;
 
     public CustomerPageController(CustomerService customerService,  EventServiceService eventServiceService, 
         UserDetailsService userDetailsService, SecurityContextRepository securityContextRepository, 
-        TimeSlotService timeSlotService, BookedServicesService bookedServicesService) {
+        TimeSlotService timeSlotService, BookedServicesService bookedServicesService, ReviewService reviewService) {
         this.customerService = customerService;
         this.eventServiceService = eventServiceService;
         this.userDetailsService = userDetailsService;
         this.securityContextRepository = securityContextRepository;
         this.timeSlotService = timeSlotService;
         this.bookedServicesService = bookedServicesService;
+        this.reviewService = reviewService;
     }
 
     @GetMapping("/customer/profile")
@@ -230,7 +236,21 @@ public class CustomerPageController {
     return "customer/bookings";
 }
 
+    @GetMapping("/customer/services/{id}/review")
+        public String showReviewForm(
+        @PathVariable Long id,
+        Authentication authentication,
+        Model model) {
 
+                CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
 
+    EventServiceDTO service = eventServiceService.getServiceById(id);
+
+    model.addAttribute("customer", customer);
+    model.addAttribute("service", service);
+    model.addAttribute("review", new ReviewDTO());
+
+    return "customer/review";
+}
 
 }
