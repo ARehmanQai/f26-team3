@@ -205,10 +205,27 @@ public class CustomerPageController {
 
             CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
 
+            DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MMMM d, yyyy");
+            DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("h:mm a");
+
+                 List<Map<String, Object>> formattedBookings = 
+                    bookedServicesService.getBookingsByCustomerId(customer.getId())
+                    .stream()
+                    .map(booking -> Map.<String, Object>of(
+                        "id", booking.getId(),
+                        "service", booking.getEventService(),
+                        "status", booking.getStatus(),
+                        "location", booking.getLocation(),
+                        "notes", booking.getNotes(),
+                        "date", booking.getTimeSlot().getStartTime().format(dateFormatter),
+                        "startTime", booking.getTimeSlot().getStartTime().format(timeFormatter),
+                        "endTime", booking.getTimeSlot().getEndTime().format(timeFormatter)
+                ))
+                .toList();
+
         model.addAttribute("customer", customer);
 
-        model.addAttribute("bookings",
-            bookedServicesService.getBookingsByCustomerId(customer.getId()));
+        model.addAttribute("bookings", formattedBookings);
 
     return "customer/bookings";
 }

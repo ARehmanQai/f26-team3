@@ -8,4 +8,8 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
     boolean existsByEventService_Id(Long eventServiceId);
 
     List<Review> findByEventService_Provider_Id(Long providerId);
+
+    boolean existsByCustomer_IdAndEventService_Id(Long customerId, Long eventServiceId);
+
+    List<Review> findByCustomer_IdAndEventService_Id(Long customerId, Long eventServiceId);
 }

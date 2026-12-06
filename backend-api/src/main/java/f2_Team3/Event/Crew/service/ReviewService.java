@@ -7,6 +7,7 @@ import f2_Team3.Event.Crew.entity.Review;
 import f2_Team3.Event.Crew.repository.CustomerRepository;
 import f2_Team3.Event.Crew.repository.EventServiceRepository;
 import f2_Team3.Event.Crew.repository.ReviewRepository;
+import f2_Team3.Event.Crew.repository.BookedServicesRepository;
 
 import org.springframework.stereotype.Service;
 
@@ -15,11 +16,14 @@ public class ReviewService {
     private final ReviewRepository reviewRepository;
     private final CustomerRepository customerRepository;
     private final EventServiceRepository eventServiceRepository;
+    private final BookedServicesRepository bookedServicesRepository;
 
-    public ReviewService(ReviewRepository reviewRepository, CustomerRepository customerRepository, EventServiceRepository eventServiceRepository) {
+    public ReviewService(ReviewRepository reviewRepository, CustomerRepository customerRepository, 
+        EventServiceRepository eventServiceRepository, BookedServicesRepository bookedServicesRepository) {
         this.reviewRepository = reviewRepository;
         this.customerRepository = customerRepository;
         this.eventServiceRepository = eventServiceRepository;
+        this.bookedServicesRepository = bookedServicesRepository;
     }
 
     public ReviewDTO submitReview(Long serviceId, ReviewDTO reviewDTO) {

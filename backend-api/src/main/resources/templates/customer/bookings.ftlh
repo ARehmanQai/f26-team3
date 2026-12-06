@@ -14,26 +14,27 @@
 
 
 <div class="container mt-4"> 
-    <h1>Browse Available Services</h1> 
-    <#if customer??>
-        <p>Welcome, ${customer.name}!</p>
-    <#else>
-        <p>Browse our available event services below.</p>
-</#if>
+    <h1>My Booked Services</h1> 
 
     <div class="row mt-4"> 
-        <#if services?has_content> <#list services as service> 
+        <#if bookings?has_content> <#list bookings as booking> 
         <div class="col-md-6 col-lg-4 mb-4"> <div class="card h-100"> 
             <div class="card-body"> 
-                <h5 class="card-title">${service.name}</h5> 
-                <p class="card-text">${service.description}</p> 
-                <p><strong>Category:</strong> ${service.category}</p> 
-                <p><strong>Price:</strong> $${service.price}</p> 
-                <p><strong>Duration:</strong> ${service.duration} minutes</p> 
+               <h5 class="card-title">${booking.service.name}</h5>
+                <p class="card-text">${booking.service.description}</p>
+                <p><strong>Category:</strong> ${booking.service.category}</p>
+                <p><strong>Price:</strong> $${booking.service.price}</p>
+                <p><strong>Duration:</strong> ${booking.service.duration} minutes</p>
 
-                 <a href="/customer/services/${service.id}/book" class="btn event-button">
-                Book Service
-            </a>
+                <p><strong>Booking Status:</strong> ${booking.status}</p>
+                <p><strong>Location:</strong> ${booking.location}</p>
+
+                <p><strong>Appointment Date:</strong> ${booking.date}</p>
+                <p><strong>Appointment Time:</strong> ${booking.startTime} - ${booking.endTime}</p>
+
+              <a href="/customer/services/${booking.service.id}/review" class="btn event-button">
+                    Review Service
+              </a>
 
             </div> 
         </div> 
@@ -43,7 +44,7 @@
 
     <#else> 
     <div class="col-12"> 
-        <p>No available services were found.</p> 
+        <p>You haven't booked any services yet.</p> 
     </div> 
     </#if> 
 </div> 
