@@ -17,6 +17,12 @@
         <p class = "lead"> What would you like to do? </p>
     </div>
 
+    <#if successMessage??>
+        <div class="alert alert-success" role="alert">
+            ${successMessage}
+        </div>
+    </#if>
+
     <div class="container mt-5 pt-4">
     <div class="row g-4">
 
@@ -29,7 +35,7 @@
                     <p class="card-text">
                         Find event professionals and services for your event.
                     </p>
-                    <a href="/customer/services/${customer.id}" class="btn event-button">
+                    <a href="/customer/services" class="btn event-button">
                         Browse Services
                     </a>
                 </div>

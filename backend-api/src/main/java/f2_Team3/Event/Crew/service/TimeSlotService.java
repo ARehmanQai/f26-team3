@@ -17,6 +17,10 @@ public class TimeSlotService {
         this.timeSlotRepository = timeSlotRepository;
     }
 
+    public List<TimeSlot> getTimeSlotsByProviderId(Long providerId) {
+        return timeSlotRepository.findByProvider_Id(providerId);
+    }
+
     public TimeSlot createTimeSlot(TimeSlot timeSlot) {
 
         validateTimes(timeSlot);

@@ -15,7 +15,11 @@
 
 <div class="container mt-4"> 
     <h1>Browse Available Services</h1> 
-    <p>Welcome, ${customer.name}! Explore the services available for your event.</p>
+    <#if customer??>
+        <p>Welcome, ${customer.name}!</p>
+    <#else>
+        <p>Browse our available event services below.</p>
+</#if>
 
     <div class="row mt-4"> 
         <#if services?has_content> <#list services as service> 
@@ -26,8 +30,14 @@
                 <p><strong>Category:</strong> ${service.category}</p> 
                 <p><strong>Price:</strong> $${service.price}</p> 
                 <p><strong>Duration:</strong> ${service.duration} minutes</p> 
+
+                 <a href="/customer/services/${service.id}/book" class="btn event-button">
+                Book Service
+            </a>
+
             </div> 
         </div> 
+
     </div> 
     </#list>
 

@@ -58,7 +58,9 @@ public BookedServicesDTO bookService(BookedServicesDTO bookedServicesDTO) {
         timeSlot
     );
 
+
     BookedServices savedBooking = bookedServicesRepository.save(booking);
+
 
     BookedServicesDTO response = new BookedServicesDTO(
         savedBooking.getCustomer().getId(),
@@ -72,6 +74,10 @@ public BookedServicesDTO bookService(BookedServicesDTO bookedServicesDTO) {
     response.setTimeSlotId(savedBooking.getTimeSlot().getId());
 
     return response;
+}
+
+    public List<BookedServices> getBookingsByCustomerId(Long customerId) {
+        return bookedServicesRepository.findByCustomer_Id(customerId);
 }
 
     @Transactional

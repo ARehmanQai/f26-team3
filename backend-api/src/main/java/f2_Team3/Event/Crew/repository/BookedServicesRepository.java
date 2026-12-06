@@ -10,4 +10,6 @@ public interface BookedServicesRepository extends JpaRepository<BookedServices, 
     java.util.List<BookedServices> findByEventService_Provider_Id(Long providerId);
 
     boolean existsByCustomer_IdAndEventService_IdAndStatusIgnoreCase(Long customerId, Long eventServiceId, String status);
+
+    java.util.List<BookedServices> findByCustomer_Id(Long customerId);
 }
