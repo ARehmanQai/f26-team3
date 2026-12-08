@@ -108,6 +108,24 @@
                     </div>
                 </article>
             </section>
+
+            <section class="col-lg-4 col-md-5 col-10" aria-labelledby="availability-card-title">
+                <article class="card h-100 text-center">
+                    <div class="card-body p-4">
+                        <i class="bi bi-calendar-plus-fill fs-1 event-icons"
+                           aria-hidden="true"></i>
+                        <h2 class="card-title" id="availability-card-title">
+                            Manage Availability
+                        </h2>
+                        <p class="card-text">
+                            Set the appointment times customers can select for your services.
+                        </p>
+                        <a href="/provider/availability" class="btn event-button">
+                            Set Available Times
+                        </a>
+                    </div>
+                </article>
+            </section>
         </div>
     </div>
 
