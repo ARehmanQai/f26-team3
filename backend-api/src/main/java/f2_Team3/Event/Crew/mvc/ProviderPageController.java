@@ -5,6 +5,7 @@ import f2_Team3.Event.Crew.entity.Provider;
 import f2_Team3.Event.Crew.service.EventServiceService;
 import f2_Team3.Event.Crew.service.NotFoundException;
 import f2_Team3.Event.Crew.service.ProviderService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -52,10 +53,11 @@ public class ProviderPageController {
     public String loginProvider(
             @RequestParam String email,
             @RequestParam String password,
+            HttpServletRequest request,
             HttpSession session) {
         return providerService.authenticateProvider(email, password)
                 .map(provider -> {
-                    session.changeSessionId();
+                    request.changeSessionId();
                     session.setAttribute(PROVIDER_ID_SESSION_KEY, provider.getId());
                     return "redirect:/provider/dashboard";
                 })
@@ -68,6 +70,7 @@ public class ProviderPageController {
             @ModelAttribute("provider") Provider provider,
             BindingResult bindingResult,
             String passwordConfirmation,
+            HttpServletRequest request,
             HttpSession session,
             Model model) {
         if (provider.getPassword() == null || provider.getPassword().isBlank()) {
@@ -94,7 +97,7 @@ public class ProviderPageController {
                     "Please correct the highlighted account information.");
             return "provider/signup";
         }
-        session.changeSessionId();
+        request.changeSessionId();
         session.setAttribute(PROVIDER_ID_SESSION_KEY, createdProvider.getId());
         return "redirect:/provider/dashboard";
     }

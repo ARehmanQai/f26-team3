@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import f2_Team3.Event.Crew.dto.BookedServicesDTO;
+import f2_Team3.Event.Crew.dto.ProviderBookingDTO;
 import f2_Team3.Event.Crew.dto.TimeSlotDTO;
 import f2_Team3.Event.Crew.entity.BookedServices;
 import f2_Team3.Event.Crew.entity.Customer;
@@ -37,43 +38,80 @@ public class BookedServicesService {
         this.timeSlotService = timeSlotService;
     }
 
-public BookedServicesDTO bookService(BookedServicesDTO bookedServicesDTO) {
+    @Transactional
+    public BookedServicesDTO bookService(BookedServicesDTO bookedServicesDTO) {
 
-    Customer customer = customerRepository.findById(bookedServicesDTO.getCustomerId())
-        .orElseThrow(() -> new NotFoundException("Customer not found"));
+        Customer customer = customerRepository.findById(bookedServicesDTO.getCustomerId())
+                .orElseThrow(() -> new NotFoundException("Customer not found"));
 
-    EventService eventService = eventServiceRepository.findById(bookedServicesDTO.getEventServiceId())
-        .orElseThrow(() -> new NotFoundException("Event service not found"));
+        EventService eventService =
+                eventServiceRepository.findById(bookedServicesDTO.getEventServiceId())
+                        .orElseThrow(() ->
+                                new NotFoundException("Event service not found"));
 
-    TimeSlot timeSlot = timeSlotRepository.findById(bookedServicesDTO.getTimeSlotId())
-        .orElseThrow(() -> new NotFoundException("Time slot not found"));
+        TimeSlot timeSlot = timeSlotRepository
+                .findByIdForUpdate(bookedServicesDTO.getTimeSlotId())
+                .orElseThrow(() -> new NotFoundException("Time slot not found"));
 
-    BookedServices booking = new BookedServices(
-        "BOOKED",
-        bookedServicesDTO.getNotes(),
-        bookedServicesDTO.getLocation(),
-        customer,
-        eventService,
-        timeSlot
-    );
+        Provider provider = eventService.getProvider();
+        if (provider == null || timeSlot.getProvider() == null
+                || !provider.getId().equals(timeSlot.getProvider().getId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "The selected time slot is not offered by this service provider.");
+        }
 
+        validateBookingTimes(timeSlot.getStartTime(), timeSlot.getEndTime());
 
-    BookedServices savedBooking = bookedServicesRepository.save(booking);
+        if (bookedServicesRepository.existsByTimeSlot_IdAndStatusNotIgnoreCase(
+                timeSlot.getId(), "CANCELLED")) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "The selected time slot is no longer available.");
+        }
 
+        BookedServices booking = new BookedServices(
+                "BOOKED",
+                bookedServicesDTO.getNotes(),
+                bookedServicesDTO.getLocation(),
+                customer,
+                eventService,
+                timeSlot);
 
-    BookedServicesDTO response = new BookedServicesDTO(
-        savedBooking.getCustomer().getId(),
-        savedBooking.getEventService().getId(),
-        savedBooking.getStatus(),
-        savedBooking.getNotes(),
-        savedBooking.getLocation()
-    );
+        BookedServices savedBooking = bookedServicesRepository.save(booking);
 
-    response.setId(savedBooking.getId());
-    response.setTimeSlotId(savedBooking.getTimeSlot().getId());
+        BookedServicesDTO response = new BookedServicesDTO(
+                savedBooking.getCustomer().getId(),
+                savedBooking.getEventService().getId(),
+                savedBooking.getStatus(),
+                savedBooking.getNotes(),
+                savedBooking.getLocation());
 
-    return response;
-}
+        response.setId(savedBooking.getId());
+        response.setTimeSlotId(savedBooking.getTimeSlot().getId());
+
+        return response;
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProviderBookingDTO> getBookingsByProviderId(Long providerId) {
+        return bookedServicesRepository
+                .findByEventService_Provider_IdOrderByTimeSlot_StartTimeAsc(providerId)
+                .stream()
+                .map(booking -> new ProviderBookingDTO(
+                        booking.getId(),
+                        booking.getCustomer().getName(),
+                        booking.getCustomer().getEmail(),
+                        booking.getCustomer().getPhoneNumber(),
+                        booking.getEventService().getName(),
+                        booking.getEventService().getPrice(),
+                        booking.getStatus(),
+                        booking.getLocation(),
+                        booking.getNotes(),
+                        booking.getTimeSlot().getStartTime(),
+                        booking.getTimeSlot().getEndTime()))
+                .toList();
+    }
 
     public List<BookedServices> getBookingsByCustomerId(Long customerId) {
         return bookedServicesRepository.findByCustomer_Id(customerId);

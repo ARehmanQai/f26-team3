@@ -3,7 +3,6 @@ package f2_Team3.Event.Crew.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-
 public class BookedServicesDTO {
 
     private Long id;
@@ -23,14 +22,6 @@ public class BookedServicesDTO {
 
     @NotNull
     private Long timeSlotId;
-
-    @NotNull
-    @Future
-    private LocalDateTime startTime;
-
-    @NotNull
-    @Future
-    private LocalDateTime endTime;
 
     public BookedServicesDTO() {
     }
