@@ -2,8 +2,8 @@ package f2_Team3.Event.Crew.controller;
 
 import f2_Team3.Event.Crew.entity.Provider;
 import f2_Team3.Event.Crew.service.ProviderService;
-
 import jakarta.validation.Valid;
+import org.springframework.validation.annotation.Validated;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +22,8 @@ public class ProviderController {
     }
 
     @PostMapping
-    public ResponseEntity<Provider> createProvider(@Valid @RequestBody Provider provider) {
+    public ResponseEntity<Provider> createProvider(
+            @Validated(Provider.Registration.class) @RequestBody Provider provider) {
 
         Provider created = providerService.createProvider(provider);
 
@@ -41,7 +42,9 @@ public class ProviderController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Provider> updateProvider(@PathVariable Long id,@Valid @RequestBody Provider provider) {
+    public ResponseEntity<Provider> updateProvider(
+            @PathVariable Long id,
+            @Valid @RequestBody Provider provider) {
 
         return ResponseEntity.ok(providerService.updateProvider(id, provider));
     }

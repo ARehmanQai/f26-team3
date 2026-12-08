@@ -72,7 +72,7 @@
 
                     Are you a provider?
 
-                    <a href="provider/login.html">
+                    <a href="/provider/login">
                         Sign in here
 
                     </a>

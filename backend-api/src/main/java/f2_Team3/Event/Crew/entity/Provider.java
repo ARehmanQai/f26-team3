@@ -3,9 +3,14 @@ package f2_Team3.Event.Crew.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.groups.Default;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 public class Provider {
+
+    public interface Registration extends Default {
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,8 +24,9 @@ public class Provider {
     @Column(nullable = false)
     private String email;
 
-    @NotBlank
+    @NotBlank(groups = Registration.class)
     @Column(nullable = false)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     @NotBlank
