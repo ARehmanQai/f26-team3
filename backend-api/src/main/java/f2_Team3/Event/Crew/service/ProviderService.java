@@ -34,11 +34,18 @@ public class ProviderService {
 
         provider.setName(updatedProvider.getName());
         provider.setEmail(updatedProvider.getEmail());
-        provider.setPassword(updatedProvider.getPassword());
         provider.setServiceArea(updatedProvider.getServiceArea());
         provider.setServiceType(updatedProvider.getServiceType());
         provider.setPhoneNumber(updatedProvider.getPhoneNumber());
         provider.setProviderType(updatedProvider.getProviderType());
+        if (updatedProvider.getExperience() != null) {
+            provider.setExperience(updatedProvider.getExperience());
+        }
+
+        if (updatedProvider.getPassword() != null
+                && !updatedProvider.getPassword().isBlank()) {
+            provider.setPassword(updatedProvider.getPassword());
+        }
 
         return providerRepository.save(provider);
     }

@@ -28,7 +28,7 @@
                         <a class="nav-link nav-button" aria-current="page" href="#"> Browse Provider</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link nav-button" href="../provider/signup.html">Become a provider</a>
+                        <a class="nav-link nav-button" href="/provider/signup">Become a provider</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link nav-button" href="#">Services</a>

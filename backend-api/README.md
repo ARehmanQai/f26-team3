@@ -145,3 +145,21 @@ Content-Type: application/json
   "endTime": "2026-10-30T14:00:00"
 }
 ```
+
+## Provider profile and service management
+
+The provider MVC workflow is available in the same application as the API:
+
+| Method | Path | Purpose |
+| ------ | ---- | ------- |
+| `GET` | `/provider/signup` | Display provider registration |
+| `POST` | `/provider/signup` | Create a provider profile |
+| `GET` | `/provider/dashboard` | View and manage the signed-in provider profile and listings |
+| `POST` | `/provider/profile` | Update the provider profile |
+| `POST` | `/provider/services` | Create a service listing |
+| `POST` | `/provider/services/{serviceId}` | Update an owned service listing |
+| `POST` | `/provider/services/{serviceId}/delete` | Remove an owned service listing |
+
+Registration creates a provider session used by the MVC pages to scope profile and
+service management. Full authentication and login are not part of this workflow;
+the existing JSON API remains available separately under `/api`.
