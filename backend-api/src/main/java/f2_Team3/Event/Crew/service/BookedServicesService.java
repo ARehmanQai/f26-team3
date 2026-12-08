@@ -18,7 +18,6 @@ import f2_Team3.Event.Crew.entity.TimeSlot;
 import f2_Team3.Event.Crew.repository.BookedServicesRepository;
 import f2_Team3.Event.Crew.repository.CustomerRepository;
 import f2_Team3.Event.Crew.repository.EventServiceRepository;
-import f2_Team3.Event.Crew.entity.TimeSlot;
 import f2_Team3.Event.Crew.repository.TimeSlotRepository;
 
 @Service
@@ -150,16 +149,11 @@ public BookedServicesDTO bookService(BookedServicesDTO bookedServicesDTO) {
                     timeSlotDTO.getEndTime());
 
             updatedSlot.setProvider(provider);
-            updatedSlot = timeSlotService.createTimeSlot(updatedSlot);
+            updatedSlot = timeSlotRepository.save(updatedSlot);
         } else {
-            // Preserve the existing slot record while changing its times.
-            TimeSlot timeUpdate = new TimeSlot(
-                    timeSlotDTO.getStartTime(),
-                    timeSlotDTO.getEndTime());
-
-            updatedSlot = timeSlotService.updateTimeSlot(
-                    currentSlot.getId(),
-                    timeUpdate);
+            currentSlot.setStartTime(timeSlotDTO.getStartTime());
+            currentSlot.setEndTime(timeSlotDTO.getEndTime());
+            updatedSlot = timeSlotRepository.save(currentSlot);
         }
 
         booking.setTimeSlot(updatedSlot);
@@ -244,8 +238,7 @@ public BookedServicesDTO bookService(BookedServicesDTO bookedServicesDTO) {
         dto.setId(booking.getId());
 
         if (booking.getTimeSlot() != null) {
-            dto.setStartTime(booking.getTimeSlot().getStartTime());
-            dto.setEndTime(booking.getTimeSlot().getEndTime());
+            dto.setTimeSlotId(booking.getTimeSlot().getId());
         }
 
         return dto;

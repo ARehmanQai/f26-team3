@@ -49,6 +49,17 @@ public class EventServiceService {
         return toDTO(findService(id));
     }
 
+    @Transactional(readOnly = true)
+    public List<EventServiceDTO> getServicesByProvider(Long providerId) {
+        if (!providerRepository.existsById(providerId)) {
+            throw new NotFoundException("Provider not found: " + providerId);
+        }
+
+        return eventServiceRepository.findByProvider_Id(providerId).stream()
+                .map(this::toDTO)
+                .toList();
+    }
+
     @Transactional
     public EventServiceDTO createService(EventServiceDTO dto) {
         Provider provider = providerRepository.findById(dto.getProviderId())
@@ -90,6 +101,17 @@ public class EventServiceService {
     }
 
     @Transactional
+    public EventServiceDTO updateServiceForProvider(
+            Long providerId,
+            Long serviceId,
+            EventServiceDTO dto) {
+        EventService service = findService(serviceId);
+        ensureOwnedBy(service, providerId);
+        dto.setProviderId(providerId);
+        return updateService(serviceId, dto);
+    }
+
+    @Transactional
     public void deleteService(Long id) {
         EventService service = findService(id);
 
@@ -102,6 +124,21 @@ public class EventServiceService {
         }
 
         eventServiceRepository.delete(service);
+    }
+
+    @Transactional
+    public void deleteServiceForProvider(Long providerId, Long serviceId) {
+        EventService service = findService(serviceId);
+        ensureOwnedBy(service, providerId);
+        deleteService(serviceId);
+    }
+
+    private void ensureOwnedBy(EventService service, Long providerId) {
+        if (service.getProvider() == null
+                || !service.getProvider().getId().equals(providerId)) {
+            throw new NotFoundException(
+                    "Event service not found for provider: " + service.getId());
+        }
     }
 
     private EventService findService(Long id) {

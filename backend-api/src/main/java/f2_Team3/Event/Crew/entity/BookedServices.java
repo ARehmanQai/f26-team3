@@ -84,5 +84,4 @@ public class BookedServices {
     public void setTimeSlot(TimeSlot timeSlot) {
         this.timeSlot = timeSlot;
     }
-
 }

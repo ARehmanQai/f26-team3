@@ -35,6 +35,9 @@ public class Provider {
     @NotBlank
     private String providerType;
 
+    @Column(length = 2000)
+    private String experience;
+
     public Provider() {
     }
 
@@ -70,6 +73,10 @@ public class Provider {
         return providerType;
     }
 
+    public String getExperience() {
+        return experience;
+    }
+
     public void setName(String name) {
         this.name = name;
     }
@@ -96,5 +103,9 @@ public class Provider {
 
     public void setProviderType(String providerType) {
         this.providerType = providerType;
+    }
+
+    public void setExperience(String experience) {
+        this.experience = experience;
     }
 }

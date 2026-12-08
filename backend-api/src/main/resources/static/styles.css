@@ -172,6 +172,36 @@
 
 /* Customer Dashboard end */
 
+/* Provider dashboard */
+.provider-preview-card {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+
+.provider-name,
+.provider-section-title {
+    color: rgb(66, 91, 154);
+}
+
+.provider-name {
+    font-weight: 700;
+}
+
+.provider-service {
+    padding: 15px;
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    background-color: #fafafa;
+}
+
+.provider-service h4 {
+    color: rgb(35, 55, 110);
+}
+
+/* Provider dashboard end */
+
 /* Customer View Bookings */
 
 .bookings-header h1 {

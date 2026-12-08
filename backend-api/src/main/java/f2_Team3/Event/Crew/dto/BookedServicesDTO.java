@@ -2,8 +2,6 @@ package f2_Team3.Event.Crew.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import java.time.LocalDateTime;
-import jakarta.validation.constraints.Future;
 
 
 public class BookedServicesDTO {
@@ -15,7 +13,6 @@ public class BookedServicesDTO {
     @NotNull
     private Long eventServiceId;
 
-    
     private String status;
 
     @NotBlank
@@ -91,28 +88,11 @@ public class BookedServicesDTO {
     public void setLocation(String location) {
         this.location = location;
     }
-
     public Long getTimeSlotId() {
         return timeSlotId;
     }
 
     public void setTimeSlotId(Long timeSlotId) {
         this.timeSlotId = timeSlotId;
-    }
-    
-    public LocalDateTime getStartTime() {
-        return startTime;
-    }
-
-    public LocalDateTime getEndTime() {
-        return endTime;
-    }
-
-    public void setStartTime(LocalDateTime startTime) {
-        this.startTime = startTime;
-    }
-
-    public void setEndTime(LocalDateTime endTime) {
-        this.endTime = endTime;
     }
 }
