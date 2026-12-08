@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import jakarta.servlet.http.HttpServletRequest;
 
 @Controller
 public class ProviderPageController {
@@ -50,11 +51,11 @@ public class ProviderPageController {
     }
 
     @PostMapping("/provider/login")
-    public String loginProvider(
-            @RequestParam String email,
-            @RequestParam String password,
-            HttpServletRequest request,
-            HttpSession session) {
+public String loginProvider(
+        @RequestParam String email,
+        @RequestParam String password,
+        HttpServletRequest request,
+        HttpSession session) {
         return providerService.authenticateProvider(email, password)
                 .map(provider -> {
                     request.changeSessionId();

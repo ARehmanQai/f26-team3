@@ -69,7 +69,7 @@
 
       <p class="text-center">
                 Are you a provider?
-                <a href="provider/register.html">Sign up as a provider</a>
+                <a href="provider/signup">Sign up as a provider</a>
      </p>        
 
 

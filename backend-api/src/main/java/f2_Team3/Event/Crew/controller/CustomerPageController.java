@@ -137,7 +137,7 @@ public class CustomerPageController {
             model.addAttribute("customer", customer);
         }
 
-        model.addAttribute("services", eventServiceService.getAllServices("AVAILABLE"));
+        model.addAttribute("services", eventServiceService.getAllServices("ACTIVE"));
 
         return "customer/services";
 
