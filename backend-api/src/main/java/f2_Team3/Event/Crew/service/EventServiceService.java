@@ -39,7 +39,9 @@ public class EventServiceService {
                 .filter(service -> status == null
                         || status.isBlank()
                         || (service.getStatus() != null
-                        && service.getStatus().equalsIgnoreCase(status)))
+                        && (service.getStatus().equalsIgnoreCase(status)
+                        || ("AVAILABLE".equalsIgnoreCase(status)
+                        && "ACTIVE".equalsIgnoreCase(service.getStatus())))))
                 .map(this::toDTO)
                 .toList();
     }
