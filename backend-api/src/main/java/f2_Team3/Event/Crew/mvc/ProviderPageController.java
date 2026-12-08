@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import jakarta.servlet.http.HttpServletRequest;
 
 @Controller
 public class ProviderPageController {
@@ -49,13 +50,14 @@ public class ProviderPageController {
     }
 
     @PostMapping("/provider/login")
-    public String loginProvider(
-            @RequestParam String email,
-            @RequestParam String password,
-            HttpSession session) {
+public String loginProvider(
+        @RequestParam String email,
+        @RequestParam String password,
+        HttpServletRequest request,
+        HttpSession session) {
         return providerService.authenticateProvider(email, password)
                 .map(provider -> {
-                    session.changeSessionId();
+                    request.changeSessionId();
                     session.setAttribute(PROVIDER_ID_SESSION_KEY, provider.getId());
                     return "redirect:/provider/dashboard";
                 })
@@ -68,6 +70,7 @@ public class ProviderPageController {
             @ModelAttribute("provider") Provider provider,
             BindingResult bindingResult,
             String passwordConfirmation,
+            HttpServletRequest request,
             HttpSession session,
             Model model) {
         if (provider.getPassword() == null || provider.getPassword().isBlank()) {
@@ -94,7 +97,7 @@ public class ProviderPageController {
                     "Please correct the highlighted account information.");
             return "provider/signup";
         }
-        session.changeSessionId();
+        request.changeSessionId();
         session.setAttribute(PROVIDER_ID_SESSION_KEY, createdProvider.getId());
         return "redirect:/provider/dashboard";
     }
