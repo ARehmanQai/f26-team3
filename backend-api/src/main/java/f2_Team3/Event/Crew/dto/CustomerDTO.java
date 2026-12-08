@@ -18,6 +18,11 @@ public class CustomerDTO {
         this.password = password;
         this.phoneNumber = phoneNumber;
     }
+    public CustomerDTO(String name, String email, String phoneNumber){
+        this.name = name;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+    }
 
     public Long getId(){
         return id;

@@ -4,6 +4,7 @@ import f2_Team3.Event.Crew.entity.Customer;
 import f2_Team3.Event.Crew.repository.CustomerRepository;
 import f2_Team3.Event.Crew.dto.CustomerDTO;
 import f2_Team3.Event.Crew.service.NotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import org.springframework.stereotype.Service;
 
@@ -11,17 +12,24 @@ import org.springframework.stereotype.Service;
 public class CustomerService {
 
     private final CustomerRepository CustomerRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public CustomerService(CustomerRepository CustomerRepository) {
+    public CustomerService(CustomerRepository CustomerRepository, PasswordEncoder passwordEncoder) {
         this.CustomerRepository = CustomerRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public CustomerDTO createCustomer(CustomerDTO customerDTO) {
+
+        if (CustomerRepository.existsByEmailIgnoreCase(customerDTO.getEmail())) {
+    throw new IllegalArgumentException("An account with this email already exists.");
+}
+
     Customer customer = new Customer();
 
     customer.setName(customerDTO.getName());
     customer.setEmail(customerDTO.getEmail());
-    customer.setPassWord(customerDTO.getPassWord());
+    customer.setPassWord(passwordEncoder.encode(customerDTO.getPassWord()));
     customer.setPhoneNumber(customerDTO.getPhoneNumber());
 
     Customer savedCustomer = CustomerRepository.save(customer);
@@ -29,7 +37,6 @@ public class CustomerService {
     CustomerDTO response = new CustomerDTO(
             savedCustomer.getName(),
             savedCustomer.getEmail(),
-            savedCustomer.getPassWord(),
             savedCustomer.getPhoneNumber()
     );
 
@@ -44,7 +51,17 @@ public CustomerDTO updateCustomer(Long id, CustomerDTO customerDTO) {
 
     customer.setName(customerDTO.getName());
     customer.setEmail(customerDTO.getEmail());
-    customer.setPassWord(customerDTO.getPassWord());
+
+    if (!customer.getEmail().equalsIgnoreCase(customerDTO.getEmail())
+        && CustomerRepository.existsByEmailIgnoreCase(customerDTO.getEmail())) {
+    throw new IllegalArgumentException("An account with this email already exists.");
+    }
+
+    if (customerDTO.getPassWord() != null && !customerDTO.getPassWord().isBlank()) {
+
+    customer.setPassWord(passwordEncoder.encode(customerDTO.getPassWord()));
+        }
+
     customer.setPhoneNumber(customerDTO.getPhoneNumber());
 
     Customer updatedCustomer = CustomerRepository.save(customer);
@@ -52,7 +69,6 @@ public CustomerDTO updateCustomer(Long id, CustomerDTO customerDTO) {
     CustomerDTO response = new CustomerDTO(
             updatedCustomer.getName(),
             updatedCustomer.getEmail(),
-            updatedCustomer.getPassWord(),
             updatedCustomer.getPhoneNumber()
     );
 
@@ -68,7 +84,6 @@ public CustomerDTO getCustomerById(Long id) {
     CustomerDTO response = new CustomerDTO(
             customer.getName(),
             customer.getEmail(),
-            customer.getPassWord(),
             customer.getPhoneNumber()
     );
 
@@ -82,6 +97,21 @@ public void deleteCustomer(Long id) {
             .orElseThrow(() -> new NotFoundException("404 Not Found"));
 
     CustomerRepository.delete(customer);
+}
+
+public CustomerDTO getCustomerByEmail(String email) {
+    Customer customer = CustomerRepository.findByEmail(email)
+        .orElseThrow(() -> new NotFoundException("404 Not Found"));
+
+    CustomerDTO response = new CustomerDTO(
+        customer.getName(),
+        customer.getEmail(),
+        customer.getPhoneNumber()
+    );
+
+    response.setId(customer.getId());
+
+    return response;
 }
 
 }

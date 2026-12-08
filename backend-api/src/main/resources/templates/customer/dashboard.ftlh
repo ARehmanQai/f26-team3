@@ -1,3 +1,4 @@
+<#include "/shared/customer-nav.ftlh">
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,6 +53,12 @@
         <p class = "lead"> What would you like to do? </p>
     </div>
 
+    <#if successMessage??>
+        <div class="alert alert-success" role="alert">
+            ${successMessage}
+        </div>
+    </#if>
+
     <div class="container mt-5 pt-4">
     <div class="row g-4">
 
@@ -64,7 +71,7 @@
                     <p class="card-text">
                         Find event professionals and services for your event.
                     </p>
-                    <a href="/customer/services/${customer.id}" class="btn event-button">
+                    <a href="/customer/services" class="btn event-button">
                         Browse Services
                     </a>
                 </div>
@@ -80,7 +87,7 @@
                     <p class="card-text">
                         View and manage the services you have booked.
                     </p>
-                    <a href= "/customer/bookings/${customer.id}" class="btn event-button">
+                    <a href= "/customer/bookings" class="btn event-button">
                         View Bookings
                     </a>
                 </div>
@@ -96,7 +103,7 @@
                     <p class="card-text">
                         Update your account information.
                     </p>
-                    <a href="/customer/profile/${customer.id}" class="btn event-button">
+                    <a href="/customer/profile" class="btn event-button"">
                         Manage Profile
                     </a>
                 </div>
@@ -105,6 +112,15 @@
         </div>
         </div>
 
+    <div class="text-center mt-4 mb-4">
+    <a href="/login" class="btn btn-outline-primary">
+        <i class="bi bi-box-arrow-right"></i> Sign Out
+    </a>
+</div>
+</main>
+
+
+<#include "/shared/footer.ftlh">
     
 </body>
 

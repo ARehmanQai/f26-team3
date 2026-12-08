@@ -27,12 +27,14 @@ public class BookedServicesService {
     private final CustomerRepository customerRepository;
     private final EventServiceRepository eventServiceRepository;
     private final TimeSlotRepository timeSlotRepository;
+    private final TimeSlotService timeSlotService;
 
-    public BookedServicesService(BookedServicesRepository bookedServicesRepository, CustomerRepository customerRepository, EventServiceRepository eventServiceRepository, TimeSlotRepository timeSlotRepository) {
+    public BookedServicesService(BookedServicesRepository bookedServicesRepository, CustomerRepository customerRepository, EventServiceRepository eventServiceRepository, TimeSlotRepository timeSlotRepository, TimeSlotService timeSlotService) {
         this.bookedServicesRepository = bookedServicesRepository;
         this.customerRepository = customerRepository;
         this.eventServiceRepository = eventServiceRepository;
         this.timeSlotRepository = timeSlotRepository;
+        this.timeSlotService = timeSlotService;
     }
 
 public BookedServicesDTO bookService(BookedServicesDTO bookedServicesDTO) {
@@ -55,7 +57,9 @@ public BookedServicesDTO bookService(BookedServicesDTO bookedServicesDTO) {
         timeSlot
     );
 
+
     BookedServices savedBooking = bookedServicesRepository.save(booking);
+
 
     BookedServicesDTO response = new BookedServicesDTO(
         savedBooking.getCustomer().getId(),
@@ -69,6 +73,10 @@ public BookedServicesDTO bookService(BookedServicesDTO bookedServicesDTO) {
     response.setTimeSlotId(savedBooking.getTimeSlot().getId());
 
     return response;
+}
+
+    public List<BookedServices> getBookingsByCustomerId(Long customerId) {
+        return bookedServicesRepository.findByCustomer_Id(customerId);
 }
 
     @Transactional

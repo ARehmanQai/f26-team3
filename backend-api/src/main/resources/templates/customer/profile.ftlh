@@ -1,3 +1,5 @@
+<#include "/shared/customer-nav.ftlh">
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,10 +46,6 @@
                     </li>
 
 
-                </ul>
-            </div>
-        </div>
-    </nav>
 
 
     <div class="container mt-5 profile-header">
@@ -62,8 +60,22 @@
         ${successMessage}
     </div>
     </#if>
+
+    <#if errorMessage??>
+    <div class="alert alert-danger" role="alert">
+        ${errorMessage}
+    </div>
+</#if>
+
+<#if successMessage??>
+    <div class="alert alert-success" role="alert">
+        ${successMessage}
+    </div>
+</#if>
     <div class="container mt-4">
-<form class="profile-container" method="post" action="/customer/profile/${customer.id}">
+<form class="profile-container" method="post" action="/customer/profile">
+
+    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
 
     <div class="mb-3">
         <label for="fullName" class="form-label">Change Your Full Name</label>
@@ -112,7 +124,16 @@
 
 </form>
 
+<div style="text-align: center;">
+<a href="/customer/dashboard" class="btn event-button">
+    Back to Dashboard
+</a>
+</div>
+</div>
+</main>
+
     
+<#include "/shared/footer.ftlh">
 </body>
 
 
