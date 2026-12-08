@@ -161,7 +161,9 @@ public class CustomerPageController {
             DateTimeFormatter.ofPattern("h:mm a");
 
     List<Map<String, Object>> formattedTimeSlots =
-            timeSlotService.getAvailableTimeSlotsByProviderId(service.getProviderId())
+            service.getProviderId() == null
+                    ? List.of()
+                    : timeSlotService.getAvailableTimeSlotsByProviderId(service.getProviderId())
                     .stream()
                     .map(slot -> Map.<String, Object>of(
                             "id", slot.getId(),
@@ -174,7 +176,7 @@ public class CustomerPageController {
 
 
     model.addAttribute("customer", customer);
-    model.addAttribute("service", eventServiceService.getServiceById(id));
+    model.addAttribute("service", service);
     model.addAttribute("timeSlots", formattedTimeSlots);
 
     return "customer/book-service";
@@ -201,7 +203,16 @@ public class CustomerPageController {
 
             booking.setTimeSlotId(timeSlotId);
 
-            bookedServicesService.bookService(booking);
+            try {
+                bookedServicesService.bookService(booking);
+            } catch (ResponseStatusException exception) {
+                redirectAttributes.addFlashAttribute(
+                        "errorMessage",
+                        exception.getReason() == null
+                                ? "That appointment time is no longer available. Please choose another."
+                                : exception.getReason());
+                return "redirect:/customer/services/" + id + "/book";
+            }
 
             redirectAttributes.addFlashAttribute(
                 "successMessage",

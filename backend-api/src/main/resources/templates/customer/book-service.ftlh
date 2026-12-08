@@ -20,6 +20,10 @@
     <h1>Book A Service</h1> 
     <p>Welcome, ${customer.name}! Review the service details and choose an appointment.</p>
 
+    <#if errorMessage??>
+        <div class="alert alert-warning" role="alert">${errorMessage}</div>
+    </#if>
+
     <div class="row mt-4">  
         <div class="col-md-6 col-lg-4 mb-4"> <div class="card h-100"> 
             <div class="card-body"> 
@@ -39,7 +43,7 @@
 
 <div class="mt-4">
     <h3>Select an Appointment</h3>
-    <p>Choose an appointment time for your service.</p>
+    <p>Choose one of the future times made available by this service's provider.</p>
 
     <#if timeSlots?has_content>
         <div class="list-group">

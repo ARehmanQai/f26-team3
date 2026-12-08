@@ -63,6 +63,20 @@ public class ProviderActivityPageController {
         model.addAttribute("pastBookings", bookings.stream()
                 .filter(booking -> !isUpcoming(booking, now))
                 .toList());
+        return "provider/bookings";
+    }
+
+    @GetMapping("/provider/availability")
+    public String showAvailability(
+            HttpSession session,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+        Long providerId = providerId(session);
+        if (providerId == null) {
+            return redirectToLogin(redirectAttributes);
+        }
+
+        model.addAttribute("provider", providerService.getProviderById(providerId));
         model.addAttribute("availabilitySlots",
                 timeSlotService.getAvailableTimeSlotsByProviderId(providerId)
                         .stream()
@@ -72,7 +86,7 @@ public class ProviderActivityPageController {
                                 slot.getEndTime()))
                         .toList());
         model.addAttribute("timeSlotForm", new TimeSlotDTO());
-        return "provider/bookings";
+        return "provider/availability";
     }
 
     @PostMapping("/provider/timeslots")
@@ -88,7 +102,7 @@ public class ProviderActivityPageController {
         if (bindingResult.hasErrors()) {
             redirectAttributes.addFlashAttribute("errorMessage",
                     "Enter a future start and end time.");
-            return "redirect:/provider/bookings";
+            return "redirect:/provider/availability";
         }
 
         try {
@@ -97,13 +111,13 @@ public class ProviderActivityPageController {
         } catch (IllegalArgumentException exception) {
             redirectAttributes.addFlashAttribute(
                     "errorMessage", exception.getMessage());
-            return "redirect:/provider/bookings";
+            return "redirect:/provider/availability";
         } catch (NotFoundException exception) {
             return redirectToLogin(redirectAttributes);
         }
         redirectAttributes.addFlashAttribute("successMessage",
                 "Your availability has been added for customers to book.");
-        return "redirect:/provider/bookings";
+        return "redirect:/provider/availability";
     }
 
     @GetMapping("/provider/reviews")

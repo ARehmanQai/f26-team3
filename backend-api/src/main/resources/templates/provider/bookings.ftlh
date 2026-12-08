@@ -14,8 +14,14 @@
 <main class="container py-4 flex-grow-1">
     <header class="bookings-header text-center my-4">
         <h1>Booked Services</h1>
-        <p class="lead">Review customer bookings and make new appointment times available.</p>
+        <p class="lead">Review customer bookings and service details.</p>
     </header>
+
+    <div class="d-flex justify-content-center mb-4">
+        <a href="/provider/availability" class="btn event-button">
+            Manage Available Times
+        </a>
+    </div>
 
     <#if successMessage??>
         <div class="alert alert-success" role="status">${successMessage}</div>
@@ -23,45 +29,6 @@
     <#if errorMessage??>
         <div class="alert alert-danger" role="alert">${errorMessage}</div>
     </#if>
-
-    <section class="card mb-5">
-        <div class="card-body p-4">
-            <h2 class="bookings-title h3">Make Time Available</h2>
-            <p>Add a future appointment window for customers to book one of your services.</p>
-            <form method="post" action="/provider/timeslots">
-                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
-                <div class="row g-3 align-items-end">
-                    <div class="col-md-5">
-                        <label class="form-label" for="slotStart">Start time</label>
-                        <input class="form-control" id="slotStart" name="startTime"
-                               type="datetime-local" required>
-                    </div>
-                    <div class="col-md-5">
-                        <label class="form-label" for="slotEnd">End time</label>
-                        <input class="form-control" id="slotEnd" name="endTime"
-                               type="datetime-local" required>
-                    </div>
-                    <div class="col-md-2">
-                        <button class="btn event-button w-100" type="submit">Add Time</button>
-                    </div>
-                </div>
-            </form>
-
-            <#if availabilitySlots?has_content>
-                <h3 class="h5 mt-4">Available appointment times</h3>
-                <div class="list-group">
-                    <#list availabilitySlots as slot>
-                        <div class="list-group-item d-flex justify-content-between align-items-center">
-                            <span>${slot.date} · ${slot.startTime} – ${slot.endTime}</span>
-                            <span class="badge provider-status">Available</span>
-                        </div>
-                    </#list>
-                </div>
-            <#else>
-                <p class="text-muted mt-3 mb-0">You have no future appointment times available.</p>
-            </#if>
-        </div>
-    </section>
 
     <section class="mb-5">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">

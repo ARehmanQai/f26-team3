@@ -159,12 +159,14 @@ The provider MVC workflow is available in the same application as the API:
 | `POST` | `/provider/services` | Create a service listing |
 | `POST` | `/provider/services/{serviceId}` | Update an owned service listing |
 | `POST` | `/provider/services/{serviceId}/delete` | Remove an owned service listing |
-| `GET` | `/provider/bookings` | View upcoming and past customer bookings and available appointment times |
-| `POST` | `/provider/timeslots` | Add a future availability window for customers to book |
+| `GET` | `/provider/bookings` | View upcoming and past customer bookings |
+| `GET` | `/provider/availability` | View and manage the provider's future bookable times |
+| `POST` | `/provider/timeslots` | Add a future provider availability window for customers to book |
 | `GET` | `/provider/reviews` | View reviews for the signed-in provider's services |
 | `POST` | `/provider/reviews/{reviewId}/reply` | Add or update a reply to an owned service review |
 
 Provider registration and login create a provider session used by the MVC pages to
 scope profile, service, booking, availability, and review management. Each
 availability window can be booked once; cancelled bookings release the window.
-The existing JSON API remains available separately under `/api`.
+Customers choosing a service are shown the future available windows belonging to
+that service's provider. The existing JSON API remains available separately under `/api`.
