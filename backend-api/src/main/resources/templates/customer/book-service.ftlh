@@ -88,6 +88,11 @@
     <button type="submit" class="btn event-button">
         Confirm Booking
     </button>
+    <#else>
+    <button type="button" class="btn btn-secondary" disabled>
+        No Available Appointments
+    </button>
+</#if>
 
 </form>
 

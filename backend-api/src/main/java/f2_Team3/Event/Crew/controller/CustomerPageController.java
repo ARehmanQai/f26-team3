@@ -189,6 +189,10 @@ public class CustomerPageController {
             Authentication authentication,
             RedirectAttributes redirectAttributes) {
 
+                if (authentication == null) {
+    return "redirect:/customer/login";
+}
+
 
                 CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
 
@@ -210,6 +214,11 @@ public class CustomerPageController {
 
     @GetMapping("/customer/bookings")
         public String showBookings(Authentication authentication, Model model) {
+
+                if (authentication == null) {
+        return "redirect:/customer/login";
+    }
+
 
             CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
 
