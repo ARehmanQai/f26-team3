@@ -35,6 +35,17 @@
               <a href="/customer/services/${booking.service.id}/review" class="btn event-button">
                     Review Service
               </a>
+              
+
+            <#if booking.status == "BOOKED">
+    <form action="/customer/bookings/${booking.id}/cancel" method="post"
+          onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+        <button type="submit" class="btn btn-danger mt-2">
+            Cancel Booking
+        </button>
+    </form>
+</#if>
 
             </div> 
         </div> 
@@ -47,6 +58,8 @@
         <p>You haven't booked any services yet.</p> 
     </div> 
     </#if> 
+
+
 </div> 
 <a href="/customer/dashboard" class="btn event-button"> Back to Dashboard </a> 
 </div>

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import f2_Team3.Event.Crew.service.CustomerService;
 import f2_Team3.Event.Crew.dto.CustomerDTO;
@@ -281,6 +282,28 @@ public class CustomerPageController {
 
         return "redirect:/customer/services/" + id + "/review";
     }
+}
+
+@PostMapping("/customer/bookings/{id}/cancel")
+public String cancelBooking(
+        @PathVariable Long id,
+        Authentication authentication,
+        RedirectAttributes redirectAttributes) {
+
+    CustomerDTO customer = customerService.getCustomerByEmail(authentication.getName());
+
+    try {
+        bookedServicesService.cancelBooking(customer.getId(), id);
+
+        redirectAttributes.addFlashAttribute(
+                "successMessage", "Your booking has been cancelled.");
+
+    } catch (ResponseStatusException e) {
+        redirectAttributes.addFlashAttribute(
+                "errorMessage", e.getReason());
+    }
+
+    return "redirect:/customer/bookings";
 }
 
 }
