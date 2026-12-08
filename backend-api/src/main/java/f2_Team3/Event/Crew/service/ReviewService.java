@@ -36,7 +36,7 @@ public class ReviewService {
             .orElseThrow(() -> new NotFoundException("Event service not found"));
 
         boolean hasBooked = bookedServicesRepository.existsByCustomer_IdAndEventService_IdAndStatusIgnoreCase(
-                customer.getId(), serviceId, "BOOKED");
+                customer.getId(), serviceId, "COMPLETED");
 
             if (!hasBooked) {
                     throw new IllegalArgumentException("You must book this service before reviewing it.");
