@@ -10,10 +10,12 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -33,23 +35,45 @@ public class ProviderPageController {
 
     @GetMapping({"/provider", "/provider/signup"})
     public String showSignup(Model model) {
-        if (!model.containsAttribute("providerForm")) {
-            model.addAttribute("providerForm", new ProviderForm());
+        if (!model.containsAttribute("provider")) {
+            model.addAttribute("provider", new Provider());
         }
         return "provider/signup";
     }
 
+    @GetMapping("/provider/login")
+    public String showProviderLogin(HttpSession session) {
+        return getProviderId(session) == null
+                ? "provider/login"
+                : "redirect:/provider/dashboard";
+    }
+
+    @PostMapping("/provider/login")
+    public String loginProvider(
+            @RequestParam String email,
+            @RequestParam String password,
+            HttpSession session) {
+        return providerService.authenticateProvider(email, password)
+                .map(provider -> {
+                    session.changeSessionId();
+                    session.setAttribute(PROVIDER_ID_SESSION_KEY, provider.getId());
+                    return "redirect:/provider/dashboard";
+                })
+                .orElse("redirect:/provider/login?error");
+    }
+
     @PostMapping("/provider/signup")
     public String registerProvider(
-            @Valid @ModelAttribute("providerForm") ProviderForm form,
+            @Validated(Provider.Registration.class)
+            @ModelAttribute("provider") Provider provider,
             BindingResult bindingResult,
             String passwordConfirmation,
             HttpSession session,
             Model model) {
-        if (form.getPassword() == null || form.getPassword().isBlank()) {
+        if (provider.getPassword() == null || provider.getPassword().isBlank()) {
             bindingResult.rejectValue("password", "password.required",
                     "Password is required.");
-        } else if (!form.getPassword().equals(passwordConfirmation)) {
+        } else if (!provider.getPassword().equals(passwordConfirmation)) {
             bindingResult.rejectValue("password", "password.mismatch",
                     "Passwords do not match.");
         }
@@ -60,8 +84,17 @@ public class ProviderPageController {
             return "provider/signup";
         }
 
-        Provider provider = toProvider(form);
-        Provider createdProvider = providerService.createProvider(provider);
+        Provider createdProvider;
+        try {
+            createdProvider = providerService.createProvider(provider);
+        } catch (IllegalArgumentException exception) {
+            bindingResult.rejectValue("email", "email.duplicate",
+                    exception.getMessage());
+            model.addAttribute("formError",
+                    "Please correct the highlighted account information.");
+            return "provider/signup";
+        }
+        session.changeSessionId();
         session.setAttribute(PROVIDER_ID_SESSION_KEY, createdProvider.getId());
         return "redirect:/provider/dashboard";
     }
@@ -87,7 +120,7 @@ public class ProviderPageController {
 
     @PostMapping("/provider/profile")
     public String updateProfile(
-            @Valid @ModelAttribute("providerForm") ProviderForm form,
+            @Valid @ModelAttribute("provider") Provider provider,
             BindingResult bindingResult,
             HttpSession session,
             RedirectAttributes redirectAttributes) {
@@ -101,8 +134,13 @@ public class ProviderPageController {
             return "redirect:/provider/dashboard";
         }
 
-        Provider updatedProvider = toProvider(form);
-        providerService.updateProvider(providerId, updatedProvider);
+        try {
+            providerService.updateProvider(providerId, provider);
+        } catch (IllegalArgumentException exception) {
+            redirectAttributes.addFlashAttribute("errorMessage",
+                    exception.getMessage());
+            return "redirect:/provider/dashboard";
+        }
         redirectAttributes.addFlashAttribute("successMessage",
                 "Your provider profile has been updated.");
         return "redirect:/provider/dashboard";
@@ -187,17 +225,26 @@ public class ProviderPageController {
         return "redirect:/provider/dashboard";
     }
 
-    private Provider toProvider(ProviderForm form) {
-        Provider provider = new Provider();
-        provider.setName(form.getName());
-        provider.setEmail(form.getEmail());
-        provider.setServiceArea(form.getServiceArea());
-        provider.setServiceType(form.getServiceType());
-        provider.setPhoneNumber(form.getPhoneNumber());
-        provider.setProviderType(form.getProviderType());
-        provider.setExperience(form.getExperience());
-        provider.setPassword(form.getPassword());
-        return provider;
+    @PostMapping("/provider/services/{serviceId}/status")
+    public String toggleServiceStatus(
+            @PathVariable Long serviceId,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+        Long providerId = getProviderId(session);
+        if (providerId == null) {
+            return "redirect:/provider/signup";
+        }
+
+        try {
+            String status = eventServiceService.toggleServiceStatusForProvider(
+                    providerId, serviceId);
+            redirectAttributes.addFlashAttribute("successMessage",
+                    "Service status changed to " + status + ".");
+        } catch (NotFoundException exception) {
+            redirectAttributes.addFlashAttribute("errorMessage",
+                    "That service could not be found in your listings.");
+        }
+        return "redirect:/provider/dashboard";
     }
 
     private Long getProviderId(HttpSession session) {

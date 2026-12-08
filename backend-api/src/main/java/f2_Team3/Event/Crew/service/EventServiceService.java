@@ -133,6 +133,19 @@ public class EventServiceService {
         deleteService(serviceId);
     }
 
+    @Transactional
+    public String toggleServiceStatusForProvider(Long providerId, Long serviceId) {
+        EventService service = findService(serviceId);
+        ensureOwnedBy(service, providerId);
+
+        String status = "ACTIVE".equalsIgnoreCase(service.getStatus())
+                ? "INACTIVE"
+                : "ACTIVE";
+        service.setStatus(status);
+        eventServiceRepository.save(service);
+        return status;
+    }
+
     private void ensureOwnedBy(EventService service, Long providerId) {
         if (service.getProvider() == null
                 || !service.getProvider().getId().equals(providerId)) {
