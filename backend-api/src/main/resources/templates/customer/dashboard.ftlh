@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
-<body>
-
+<body class="d-flex flex-column min-vh-100">
+<main class="flex-grow-1">
 
     <div class = "container mt-5 text-center dashboard-header">
         <h1> Welcome Back,  ${customer.name} </h1>
