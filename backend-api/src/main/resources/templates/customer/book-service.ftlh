@@ -85,10 +85,11 @@
         </div>
     </div>
 
+<#if timeSlots?has_content>
     <button type="submit" class="btn event-button">
         Confirm Booking
     </button>
-    <#else>
+<#else>
     <button type="button" class="btn btn-secondary" disabled>
         No Available Appointments
     </button>
