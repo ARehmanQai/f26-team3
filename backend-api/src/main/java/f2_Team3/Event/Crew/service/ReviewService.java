@@ -1,5 +1,6 @@
 package f2_Team3.Event.Crew.service;
 
+import f2_Team3.Event.Crew.dto.ProviderReviewDTO;
 import f2_Team3.Event.Crew.dto.ReviewDTO;
 import f2_Team3.Event.Crew.entity.Customer;
 import f2_Team3.Event.Crew.entity.EventService;
@@ -10,6 +11,9 @@ import f2_Team3.Event.Crew.repository.ReviewRepository;
 import f2_Team3.Event.Crew.repository.BookedServicesRepository;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class ReviewService {
@@ -64,7 +68,53 @@ public class ReviewService {
 
 
     }
+
+    @Transactional(readOnly = true)
+    public List<ProviderReviewDTO> getReviewsByProviderId(Long providerId) {
+        return reviewRepository.findByEventService_Provider_Id(providerId)
+                .stream()
+                .map(review -> {
+                    var booking = bookedServicesRepository
+                            .findFirstByCustomer_IdAndEventService_IdOrderByIdDesc(
+                                    review.getCustomer().getId(),
+                                    review.getEventService().getId())
+                            .orElse(null);
+                    return new ProviderReviewDTO(
+                            review.getId(),
+                            review.getCustomer().getName(),
+                            review.getEventService().getName(),
+                            review.getRating(),
+                            review.getComments(),
+                            review.getReplyText(),
+                            booking == null || booking.getTimeSlot() == null
+                                    ? null : booking.getTimeSlot().getStartTime(),
+                            booking == null ? null : booking.getLocation());
+                })
+                .toList();
+    }
+
+    @Transactional
+    public void replyToReview(
+            Long providerId,
+            Long reviewId,
+            String replyText) {
+        if (replyText == null || replyText.isBlank()) {
+            throw new IllegalArgumentException("A reply cannot be blank.");
+        }
+
+        Review review = reviewRepository.findById(reviewId)
+                .orElseThrow(() ->
+                        new NotFoundException("Review not found: " + reviewId));
+        if (review.getEventService().getProvider() == null
+                || !review.getEventService().getProvider().getId()
+                        .equals(providerId)) {
+            throw new NotFoundException("Review not found: " + reviewId);
+        }
+
+        review.setReplyText(replyText.trim());
+        reviewRepository.save(review);
+    }
+
     
 }
-
 

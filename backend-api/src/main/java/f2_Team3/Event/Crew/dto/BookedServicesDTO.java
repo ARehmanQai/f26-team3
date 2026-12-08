@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 import jakarta.validation.constraints.Future;
 
-
 public class BookedServicesDTO {
 
     private Long id;
@@ -25,14 +24,6 @@ public class BookedServicesDTO {
 
     @NotNull
     private Long timeSlotId;
-
-    @NotNull
-    @Future
-    private LocalDateTime startTime;
-
-    @NotNull
-    @Future
-    private LocalDateTime endTime;
 
     public BookedServicesDTO() {
     }

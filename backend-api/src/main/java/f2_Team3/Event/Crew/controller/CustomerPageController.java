@@ -161,7 +161,7 @@ public class CustomerPageController {
             DateTimeFormatter.ofPattern("h:mm a");
 
     List<Map<String, Object>> formattedTimeSlots =
-            timeSlotService.getTimeSlotsByProviderId(service.getProviderId())
+            timeSlotService.getAvailableTimeSlotsByProviderId(service.getProviderId())
                     .stream()
                     .map(slot -> Map.<String, Object>of(
                             "id", slot.getId(),

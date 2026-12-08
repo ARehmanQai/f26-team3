@@ -5,6 +5,7 @@ import f2_Team3.Event.Crew.entity.Provider;
 import f2_Team3.Event.Crew.service.EventServiceService;
 import f2_Team3.Event.Crew.service.NotFoundException;
 import f2_Team3.Event.Crew.service.ProviderService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
